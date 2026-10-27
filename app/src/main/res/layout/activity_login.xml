@@ -55,15 +55,16 @@
                 android:gravity="center_vertical"
                 android:text="EN"
                 android:textColor="#D5D5D5"
-                android:textSize="15dp" />
+                android:textSize="15dp"
+                tools:ignore="TextSizeCheck" />
 
             <ImageView
                 android:id="@+id/imageView2"
                 android:layout_width="20dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:tint="#D5D5D5"
-                app:srcCompat="@drawable/arrow_down_icon" />
+                app:srcCompat="@drawable/arrow_down_icon"
+                app:tint="#D5D5D5" />
         </LinearLayout>
 
     </LinearLayout>
@@ -96,7 +97,8 @@
             android:inputType="phone"
             android:paddingHorizontal="15dp"
             android:textColor="#FFFFFF"
-            android:textSize="15dp" />
+            android:textSize="15dp"
+            tools:ignore="TextSizeCheck" />
 
         <Button
             android:id="@+id/login_btn"
@@ -120,7 +122,8 @@
                 android:layout_marginRight="7dp"
                 android:text="New here?"
                 android:textColor="#BFBFBF"
-                android:textSize="13dp" />
+                android:textSize="13dp"
+                tools:ignore="TextSizeCheck" />
 
             <TextView
                 android:id="@+id/textView6"
@@ -129,7 +132,8 @@
                 android:layout_weight="1"
                 android:text="Make an account"
                 android:textColor="#47f5d8"
-                android:textSize="13dp" />
+                android:textSize="13dp"
+                tools:ignore="TextSizeCheck" />
         </LinearLayout>
 
 

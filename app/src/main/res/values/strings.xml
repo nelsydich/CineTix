@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">CineTix</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="my_mtix_title">My m.tix</string>
+    <string name="my_mtix_version">Version 9.4.0</string>
+    <string name="snack_title">Time for a snack!</string>
+    <string name="snack_subtitle">Login to get tasty food and drinks.</string>
+    <string name="login_btn">Login</string>
+    <string name="settings_section">Settings</string>
+    <string name="setting_language">Language</string>
+    <string name="setting_theme">Theme</string>
+    <string name="others_section">Others</string>
+    <string name="other_terms">Terms of service</string>
+    <string name="other_help">Help center</string>
+    <string name="other_privacy">Privacy policy</string>
+    <string name="other_mtix_care">m.tix care</string>
 </resources>
