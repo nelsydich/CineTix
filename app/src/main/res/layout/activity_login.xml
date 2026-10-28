@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/splash_background"
+    android:background="@drawable/mtix_background"
     android:orientation="vertical"
     tools:context=".LoginActivity">
 
@@ -40,7 +40,7 @@
             android:id="@+id/language_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_language_login"
+            android:background="@drawable/bg_transparent_radiusborder"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="15dp"
