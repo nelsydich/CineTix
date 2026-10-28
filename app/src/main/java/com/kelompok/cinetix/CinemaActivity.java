@@ -92,11 +92,68 @@ public class CinemaActivity extends AppCompatActivity {
             Cinema cinema = allCinema.get(position);
 
             holder.cinemaName.setText(cinema.getName());
+
+            holder.rvCinemaName.setLayoutManager(new LinearLayoutManager(holder.itemView.getContext(), LinearLayoutManager.HORIZONTAL, false));
+
+            holder.rvCinemaName.setAdapter(new CinemaTypeImageAdapter(cinema.getCinemaType()));
         }
 
         @Override
         public int getItemCount() {
             return allCinema.size();
+        }
+    }
+
+    static class CinemaTypeImageAdapter
+            extends RecyclerView.Adapter<CinemaTypeImageAdapter.ImageViewHolder> {
+        private final List<String> imageNames;
+
+        CinemaTypeImageAdapter(List<String> imageNames) {
+            this.imageNames = new ArrayList<>(imageNames);
+        }
+
+        static class ImageViewHolder extends RecyclerView.ViewHolder {
+            ImageView image;
+
+            ImageViewHolder(View itemView) {
+                super(itemView);
+                image = itemView.findViewById(R.id.iv_cinema_type);
+            }
+        }
+
+        @NonNull
+        @Override
+        public ImageViewHolder onCreateViewHolder(
+                @NonNull ViewGroup parent, int viewType) {
+
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_cinema_type, parent, false);
+
+            return new ImageViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ImageViewHolder holder, int position) {
+
+            String imageName = imageNames.get(position);
+
+            int imageResId = holder.itemView.getResources()
+                    .getIdentifier(
+                            imageName,
+                            "drawable",
+                            holder.itemView.getContext().getPackageName()
+                    );
+
+            if (imageResId != 0) {
+                holder.image.setImageResource(imageResId);
+            } else {
+                holder.image.setImageDrawable(null);
+            }
+        }
+
+        @Override
+        public int getItemCount() {
+            return imageNames.size();
         }
     }
 

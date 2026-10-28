@@ -54,7 +54,7 @@
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
                     app:strokeColor="#17C3B2"
-                    app:strokeWidth="1.5dp">
+                    app:strokeWidth="1.2dp">
 
                     <ImageView
                         android:contentDescription="Ikon Tiket Cinema"
@@ -92,7 +92,7 @@
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
                     app:strokeColor="#17C3B2"
-                    app:strokeWidth="1.5dp">
+                    app:strokeWidth="1.2dp">
 
                     <ImageView
                         android:contentDescription="Ikon Film"
@@ -130,7 +130,7 @@
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
                     app:strokeColor="#17C3B2"
-                    app:strokeWidth="1.5dp">
+                    app:strokeWidth="1.2dp">
 
                     <ImageView
                         android:contentDescription="Ikon M.Food"
@@ -168,7 +168,7 @@
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
                     app:strokeColor="#17C3B2"
-                    app:strokeWidth="1.5dp">
+                    app:strokeWidth="1.2dp">
 
                     <ImageView
                         android:contentDescription="Ikon Private Booking"
