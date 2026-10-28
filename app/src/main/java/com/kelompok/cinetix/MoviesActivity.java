@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -50,11 +49,7 @@ public class MoviesActivity extends AppCompatActivity {
 
         MoviesCategoryAdapter adapter = new MoviesCategoryAdapter(categoriesData, (category, position) -> {
             // Menampilkan kategori yang dipilih
-            Toast.makeText(
-                    MoviesActivity.this,
-                    "Kategori: " + category,
-                    Toast.LENGTH_SHORT
-            ).show();
+
 
             // Nanti di sini bisa dipakai untuk memfilter daftar film
         });
@@ -155,9 +150,15 @@ public class MoviesActivity extends AppCompatActivity {
             this.listener = listener;
         }
 
+        private int dpToPx(View view, int dp) {
+            return (int) (
+                    dp * view.getResources().getDisplayMetrics().density + 0.5f
+            );
+        }
+
         @Override
         public CategoryViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_movies_category, parent, false);
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_recycle_view_category, parent, false);
             return new CategoryViewHolder(view);
         }
 
@@ -169,6 +170,17 @@ public class MoviesActivity extends AppCompatActivity {
             holder.tvCategoryName.setSelected(
                     position == selectedPosition
             );
+
+            RecyclerView.LayoutParams params =
+                    (RecyclerView.LayoutParams) holder.itemView.getLayoutParams();
+
+            if (position == 0) {
+                params.leftMargin = dpToPx(holder.itemView, 17);
+            } else {
+                params.leftMargin = 0;
+            }
+
+            holder.itemView.setLayoutParams(params);
 
             holder.itemView.setOnClickListener(v -> {
                 int previousPosition = selectedPosition;

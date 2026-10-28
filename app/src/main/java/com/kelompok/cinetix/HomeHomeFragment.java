@@ -1,5 +1,6 @@
 package com.kelompok.cinetix;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -82,6 +83,16 @@ public class HomeHomeFragment extends Fragment {
         setupFood(view);
         setupStudios(view);
         setupClickListeners(view);
+
+        view.findViewById(R.id.btnMovies).setOnClickListener(v -> {
+            Intent intent = new Intent(requireActivity(), MoviesActivity.class);
+            startActivity(intent);
+        });
+
+        view.findViewById(R.id.btnCinema).setOnClickListener(v -> {
+            Intent intent = new Intent(requireActivity(), CinemaActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void setupBanner(View root) {
