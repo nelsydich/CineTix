@@ -42,7 +42,6 @@ public class HomeActivity extends AppCompatActivity {
             loadFragment(new HomeHomeFragment());
         }
 
-        setupHeaderClickListeners();
         setupBottomNavigation();
     }
 
@@ -51,16 +50,6 @@ public class HomeActivity extends AppCompatActivity {
                 .beginTransaction()
                 .replace(R.id.fragment_container, fragment)
                 .commit();
-    }
-
-    private void setupHeaderClickListeners() {
-        View btnSearch = findViewById(R.id.btn_search);
-
-        if (btnSearch != null) {
-            btnSearch.setOnClickListener(
-                    v -> showToast("Search")
-            );
-        }
     }
 
     private void setupBottomNavigation() {

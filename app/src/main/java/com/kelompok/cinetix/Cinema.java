@@ -33,11 +33,11 @@ class CinemaData {
         List<Cinema> cinemas = new ArrayList<>();
 
         cinemas.add(new Cinema(1, "AEON MALL TANJUNG BARAT XXI", List.of("cinema_xxi_logo")));
-        cinemas.add(new Cinema(2, "AGORA MALL XXI", List.of("cinema_xxi_logo", "the_premiere_icon", "imax_logo")));
+        cinemas.add(new Cinema(2, "AGORA MALL XXI", List.of("cinema_xxi_logo", "the_premiere_logo", "imax_logo")));
         cinemas.add(new Cinema(3, "Arion XXI", List.of("cinema_xxi_logo")));
         cinemas.add(new Cinema(4, "ARTHA GADING XXI", List.of("cinema_xxi_logo")));
         cinemas.add(new Cinema(5, "BASSURA XXI", List.of("cinema_xxi_logo")));
-        cinemas.add(new Cinema(6, "BAYWALK PLUIT XXI", List.of("cinema_xxi_logo", "the_premiere_icon")));
+        cinemas.add(new Cinema(6, "BAYWALK PLUIT XXI", List.of("cinema_xxi_logo", "the_premiere_logo")));
         cinemas.add(new Cinema(7, "BLOK M SQUARE", List.of("cinema_xxi_logo")));
         cinemas.add(new Cinema(8, "BLOK M XXI", List.of("cinema_xxi_logo")));
         cinemas.add(new Cinema(9, "CIJANTUNG XXI", List.of("cinema_xxi_logo")));
@@ -49,7 +49,7 @@ class CinemaData {
         cinemas.add(new Cinema(15, "CITY PLAZA JATINEGARA XXI", List.of("cinema_xxi_logo")));
         cinemas.add(new Cinema(16, "DAAN MOGOT XXI", List.of("cinema_xxi_logo")));
         cinemas.add(new Cinema(17, "DJAKARTA XXI", List.of("cinema_xxi_logo")));
-        cinemas.add(new Cinema(18, "EMPORIUM PLUIT XXI", List.of("cinema_xxi_logo", "the_premiere_icon")));
+        cinemas.add(new Cinema(18, "EMPORIUM PLUIT XXI", List.of("cinema_xxi_logo", "the_premiere_logo")));
 
         return cinemas;
     }

@@ -93,6 +93,11 @@ public class HomeHomeFragment extends Fragment {
             Intent intent = new Intent(requireActivity(), CinemaActivity.class);
             startActivity(intent);
         });
+
+        view.findViewById(R.id.btnFood).setOnClickListener(v -> {
+            Intent intent = new Intent(requireActivity(), MfoodActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void setupBanner(View root) {

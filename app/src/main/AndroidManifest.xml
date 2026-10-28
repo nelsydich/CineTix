@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CineTix">
         <activity
-            android:name=".HomeActivity"
+            android:name=".SplashActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,7 +22,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".SplashActivity"
+            android:name=".HomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -39,6 +39,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".CinemaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MfoodActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
