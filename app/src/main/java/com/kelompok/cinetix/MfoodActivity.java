@@ -1,13 +1,17 @@
 package com.kelompok.cinetix;
 
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -46,28 +50,55 @@ public class MfoodActivity extends AppCompatActivity {
         int bottomSpacing = dpToPx(12);
 
         for (Cinema cinema : CinemaData.getCinemas()) {
-            TextView item = new TextView(this);
+            LinearLayout linearLayout = new LinearLayout(this);
 
-            item.setText(cinema.getName());
-            item.setTextColor(Color.WHITE);
-            item.setTextSize(16);
-            item.setPadding(
+            linearLayout.setOrientation(LinearLayout.HORIZONTAL);
+            linearLayout.setGravity(Gravity.CENTER_VERTICAL);
+            linearLayout.setPadding(
                     horizontalPadding,
                     verticalPadding,
                     horizontalPadding,
                     verticalPadding
             );
-            item.setBackgroundResource(R.drawable.bg_mfood_place);
+            linearLayout.setBackgroundResource(R.drawable.bg_mfood_place);
 
-            LinearLayout.LayoutParams params =
+
+            TextView text = new TextView(this);
+            ImageView arrow = new ImageView(this);
+
+            text.setText(cinema.getName());
+            text.setTextColor(Color.WHITE);
+            text.setTextSize(16);
+
+            arrow.setImageResource(R.drawable.arrow_down_icon);
+            arrow.setRotation(270);
+            arrow.setImageTintList(ColorStateList.valueOf(Color.WHITE));
+
+            LinearLayout.LayoutParams textParams =
+                    new LinearLayout.LayoutParams(
+                            0,
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            1
+                    );
+
+            LinearLayout.LayoutParams imageParams =
+                    new LinearLayout.LayoutParams(
+                            dpToPx(20),
+                            dpToPx(20)
+                    );
+
+            linearLayout.addView(text, textParams);
+            linearLayout.addView(arrow, imageParams);
+
+            LinearLayout.LayoutParams itemParams =
                     new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,
                             ViewGroup.LayoutParams.WRAP_CONTENT
                     );
 
-            params.bottomMargin = bottomSpacing;
+            itemParams.bottomMargin = bottomSpacing;
 
-            cinemaContainer.addView(item, params);
+            cinemaContainer.addView(linearLayout, itemParams);
         }
 
     }

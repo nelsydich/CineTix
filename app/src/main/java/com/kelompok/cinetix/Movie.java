@@ -16,8 +16,9 @@ public class Movie {
     private final int posterRes;
     private final String releaseDate;
     private final boolean isComingSoon;
+    private final List<String> cinemaType;
 
-    public Movie(int id, String title, int poster, String format, String category, String genre, int duration, String ageRating, String synopsis, int posterRes, String releaseDate, boolean isComingSoon) {
+    public Movie(int id, String title, int poster, String format, String category, String genre, int duration, String ageRating, String synopsis, int posterRes, String releaseDate, boolean isComingSoon, List<String> cinemaType) {
         this.id = id;
         this.title = title;
         this.poster = poster;
@@ -30,6 +31,7 @@ public class Movie {
         this.posterRes = posterRes;
         this.releaseDate = releaseDate;
         this.isComingSoon = isComingSoon;
+        this.cinemaType = cinemaType;
     }
 
     public int getId() {
@@ -73,6 +75,8 @@ public class Movie {
     public boolean isComingSoon() {
         return isComingSoon;
     }
+
+    public List<String> getCinemaType() {return cinemaType;}
 }
 
 class MovieData {
@@ -92,13 +96,14 @@ class MovieData {
                 R.drawable.poster_1,
                 "2D" ,
                 "Now playing",
-                "Komedi • Horor",
+                "Komedi, Horor",
                 119,
                 "13+",
                 "Empat sekawan penjaga rumah hantu di pasar malam berusaha mencari cara menyulap wahana mereka agar tidak bangkrut.",
                 R.drawable.poster_1,
                 "01 Feb 2024",
-                false
+                false,
+                List.of("cinema_xxi_logo", "the_premiere_logo")
         ));
         movies.add(new Movie(
                 2,
@@ -106,13 +111,14 @@ class MovieData {
                 R.drawable.poster_1,
                 "2D" ,
                 "Now playing",
-                "Komedi • Horor",
+                "Komedi, Horor",
                 119,
                 "13+",
                 "Paul Atreides bersatu kembali dengan Chani dan kaum Fremen saat dia melakukan pembalasan terhadap para konspirator yang menghancurkan keluarganya.",
                 R.drawable.poster_2,
                 "28 Feb 2024",
-                false
+                false,
+                List.of("cinema_xxi_logo")
         ));
         movies.add(new Movie(
                 3,
@@ -120,13 +126,14 @@ class MovieData {
                 R.drawable.poster_1,
                 "2D" ,
                 "Now playing",
-                "Komedi • Horor",
+                "Komedi, Horor",
                 119,
                 "13+",
                 "Po ditunjuk untuk menjadi Pemimpin Spiritual Lembah Kedamaian dan harus menemukan serta melatih Dragon Warrior baru.",
                 R.drawable.poster_3,
                 "03 Mar 2024",
-                false
+                false,
+                List.of("cinema_xxi_logo")
         ));
         return movies;
     }
@@ -140,13 +147,14 @@ class MovieData {
                 R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
-                "Komedi • Horor",
+                "Komedi, Horor",
                 119,
                 "13+",
                 "Kembali ke dalam pikiran Riley yang baru menginjak usia remaja.",
                 R.drawable.poster_1,
                 "14 Jun 2026",
-                true
+                true,
+                List.of("cinema_xxi_logo", "the_premiere_logo")
         ));
         movies.add(new Movie(
                 5,
@@ -154,13 +162,14 @@ class MovieData {
                 R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
-                "Komedi • Horor",
+                "Komedi, Horor",
                 119,
                 "13+",
                 "Wolverine yang sedang pulih dari cedera bertemu dengan Deadpool.",
                 R.drawable.poster_2,
                 "26 Jul 2026",
-                true
+                true,
+                List.of("cinema_xxi_logo")
         ));
         movies.add(new Movie(
                 6,
@@ -168,13 +177,14 @@ class MovieData {
                 R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
-                "Komedi • Horor",
+                "Komedi, Horor",
                 119,
                 "13+",
                 "Kisah Lucius, putra Lucilla yang mengagumi Maximus sejak kecil.",
                 R.drawable.poster_3,
                 "22 Nov 2026",
-                true
+                true,
+                List.of("cinema_xxi_logo", "the_premiere_logo")
         ));
         movies.add(new Movie(
                 7,
@@ -182,13 +192,14 @@ class MovieData {
                 R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
-                "Komedi • Horor",
+                "Komedi, Horor",
                 119,
                 "13+",
                 "Kisah asal-usul Mufasa menjadi raja Pride Lands yang legendaris.",
                 R.drawable.poster_1,
                 "20 Des 2026",
-                true
+                true,
+                List.of("cinema_xxi_logo")
         ));
         return movies;
     }

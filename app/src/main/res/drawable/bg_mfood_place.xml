@@ -8,6 +8,6 @@
         android:endColor="#40116880"
         android:angle="45" />
 
-    <corners android:radius="16dp" />
+    <corners android:radius="10dp" />
 
 </shape>

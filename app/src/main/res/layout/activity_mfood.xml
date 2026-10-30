@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="15dp"
                 android:orientation="vertical"
-                android:paddingBottom="70dp"></LinearLayout>
+                android:paddingBottom="50dp"></LinearLayout>
 
         </LinearLayout>
     </ScrollView>

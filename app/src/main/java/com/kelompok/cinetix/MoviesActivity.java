@@ -1,5 +1,7 @@
 package com.kelompok.cinetix;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -97,6 +99,12 @@ public class MoviesActivity extends AppCompatActivity {
             holder.duration.setText(formatDuration(movie.getDuration()));
             holder.age.setText(movie.getAgeRating());
             holder.format.setText(movie.getFormat());
+
+            holder.itemView.setOnClickListener(v -> {
+                Intent intent = new Intent(holder.itemView.getContext(), MoviesDetailActivity.class);
+                intent.putExtra("movie_id", movie.getId());
+                holder.itemView.getContext().startActivity(intent);
+            });
         }
 
         @Override
@@ -112,8 +120,6 @@ public class MoviesActivity extends AppCompatActivity {
                     displayedMovies.add(movie);
                 }
             }
-
-            notifyDataSetChanged();
         }
 
         static class MovieViewHolder extends RecyclerView.ViewHolder {

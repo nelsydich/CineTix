@@ -26,9 +26,6 @@
         android:background="@drawable/border_top"
         android:gravity="center_horizontal"
         android:orientation="horizontal"
-        android:paddingHorizontal="5dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -38,8 +35,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:background="@drawable/bg_navbar_ripple_effect"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingVertical="10dp">
 
             <ImageView
                 android:id="@+id/imageView5"
@@ -47,7 +48,7 @@
                 android:layout_height="20dp"
                 android:layout_marginBottom="3dp"
                 android:contentDescription="Menu Home"
-                app:srcCompat="@drawable/home_icon"
+                app:srcCompat="@drawable/home_filled_icon"
                 app:tint="#17C3B2" />
 
             <TextView
@@ -64,8 +65,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:background="@drawable/bg_navbar_ripple_effect"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingVertical="10dp">
 
             <ImageView
                 android:id="@+id/imageView6"
@@ -90,8 +95,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:background="@drawable/bg_navbar_ripple_effect"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingVertical="10dp">
 
             <ImageView
                 android:id="@+id/imageView7"
@@ -116,8 +125,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:background="@drawable/bg_navbar_ripple_effect"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingVertical="10dp">
 
             <ImageView
                 android:id="@+id/imageView8"
