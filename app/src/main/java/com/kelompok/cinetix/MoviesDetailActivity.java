@@ -1,6 +1,7 @@
 package com.kelompok.cinetix;
 
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -29,6 +30,8 @@ public class MoviesDetailActivity extends AppCompatActivity {
         TextView duration = findViewById(R.id.tv_movies_detail_duration);
         TextView ageRating = findViewById(R.id.tv_movies_detail_age_rating);
         TextView format = findViewById(R.id.tv_movies_detail_format);
+        ImageView background = findViewById(R.id.img_gradient_background);
+        ImageView poster = findViewById(R.id.iv_movies_detail_poster);
 
         int movieId = getIntent().getIntExtra("movie_id", -1);
         Movie selectedMovie = getMovieById(movieId);
@@ -39,6 +42,8 @@ public class MoviesDetailActivity extends AppCompatActivity {
             duration.setText(String.valueOf(formatDuration(selectedMovie.getDuration())));
             ageRating.setText(selectedMovie.getAgeRating());
             format.setText(selectedMovie.getFormat());
+            background.setImageResource(selectedMovie.getPosterRes());
+            poster.setImageResource(selectedMovie.getPosterRes());
         } else {
             title.setText("Movie not found");
             genre.setText("null");

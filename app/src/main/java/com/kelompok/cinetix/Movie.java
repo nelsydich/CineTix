@@ -6,7 +6,6 @@ import java.util.List;
 public class Movie {
     private final int id;
     private final String title;
-    private final int poster;
     private final String format;
     private final String category;
     private final String genre;
@@ -18,10 +17,9 @@ public class Movie {
     private final boolean isComingSoon;
     private final List<String> cinemaType;
 
-    public Movie(int id, String title, int poster, String format, String category, String genre, int duration, String ageRating, String synopsis, int posterRes, String releaseDate, boolean isComingSoon, List<String> cinemaType) {
+    public Movie(int id, String title, String format, String category, String genre, int duration, String ageRating, String synopsis, int posterRes, String releaseDate, boolean isComingSoon, List<String> cinemaType) {
         this.id = id;
         this.title = title;
-        this.poster = poster;
         this.format = format;
         this.category = category;
         this.genre = genre;
@@ -41,8 +39,6 @@ public class Movie {
     public String getTitle() {
         return title;
     }
-
-    public int getPoster() {return poster;}
 
     public String getFormat() {return format;}
 
@@ -93,7 +89,6 @@ class MovieData {
         movies.add(new Movie(
                 1,
                 "Agak Laen",
-                R.drawable.poster_1,
                 "2D" ,
                 "Now playing",
                 "Komedi, Horor",
@@ -108,7 +103,6 @@ class MovieData {
         movies.add(new Movie(
                 2,
                 "Dune: Part Two",
-                R.drawable.poster_1,
                 "2D" ,
                 "Now playing",
                 "Komedi, Horor",
@@ -123,7 +117,6 @@ class MovieData {
         movies.add(new Movie(
                 3,
                 "Kung Fu Panda 4",
-                R.drawable.poster_1,
                 "2D" ,
                 "Now playing",
                 "Komedi, Horor",
@@ -144,7 +137,6 @@ class MovieData {
         movies.add(new Movie(
                 4,
                 "Inside Out 2",
-                R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
                 "Komedi, Horor",
@@ -159,7 +151,6 @@ class MovieData {
         movies.add(new Movie(
                 5,
                 "Deadpool & Wolverine",
-                R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
                 "Komedi, Horor",
@@ -174,7 +165,6 @@ class MovieData {
         movies.add(new Movie(
                 6,
                 "Gladiator II",
-                R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
                 "Komedi, Horor",
@@ -189,7 +179,6 @@ class MovieData {
         movies.add(new Movie(
                 7,
                 "Mufasa: The Lion King",
-                R.drawable.poster_1,
                 "2D" ,
                 "Coming soon",
                 "Komedi, Horor",

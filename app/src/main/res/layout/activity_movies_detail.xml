@@ -8,6 +8,29 @@
     android:background="@drawable/mtix_background"
     tools:context=".MoviesDetailActivity">
 
+    <ImageView
+        android:id="@+id/img_gradient_background"
+        android:layout_width="0dp"
+        android:layout_height="500dp"
+        android:alpha="0.65"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="@+id/poster_gradient"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0"
+        app:srcCompat="@drawable/poster_1" />
+
+    <View
+        android:id="@+id/poster_gradient"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_poster_gradient"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header_home"
         android:layout_width="match_parent"
@@ -89,6 +112,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ScrollView
+        android:id="@+id/scrollView2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
@@ -225,7 +249,8 @@
                 android:id="@+id/fragmentContainerView"
                 android:name="com.kelompok.cinetix.MoviesScheduleFragment"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                tools:layout="@layout/fragment_movies_schedule" />
 
         </LinearLayout>
     </ScrollView>

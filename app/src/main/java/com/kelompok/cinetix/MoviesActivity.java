@@ -94,7 +94,7 @@ public class MoviesActivity extends AppCompatActivity {
         ) {
             Movie movie = displayedMovies.get(position);
 
-            holder.poster.setImageResource(movie.getPoster());
+            holder.poster.setImageResource(movie.getPosterRes());
             holder.title.setText(movie.getTitle());
             holder.duration.setText(formatDuration(movie.getDuration()));
             holder.age.setText(movie.getAgeRating());
@@ -184,6 +184,16 @@ public class MoviesActivity extends AppCompatActivity {
                 params.leftMargin = dpToPx(holder.itemView, 17);
             } else {
                 params.leftMargin = 0;
+            }
+
+            if (position == categoriesData.size() - 1) {
+                params.rightMargin = dpToPx(holder.itemView, 17);
+            } else {
+                params.rightMargin = 0;
+            }
+
+            if (position < categoriesData.size() - 1) {
+                params.rightMargin = dpToPx(holder.itemView, 8);
             }
 
             holder.itemView.setLayoutParams(params);

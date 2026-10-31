@@ -1,5 +1,6 @@
 package com.kelompok.cinetix;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -95,6 +96,11 @@ public class CinemaActivity extends AppCompatActivity {
             holder.rvCinemaName.setLayoutManager(new LinearLayoutManager(holder.itemView.getContext(), LinearLayoutManager.HORIZONTAL, false));
 
             holder.rvCinemaName.setAdapter(new CinemaTypeImageAdapter(cinema.getCinemaType()));
+
+            holder.itemView.setOnClickListener(v -> {
+                Intent intent = new Intent(holder.itemView.getContext(), CinemaDetailActivity.class);
+                holder.itemView.getContext().startActivity(intent);
+            });
         }
 
         @Override
@@ -207,6 +213,16 @@ public class CinemaActivity extends AppCompatActivity {
                 params.leftMargin = dpToPx(holder.itemView, 17);
             } else {
                 params.leftMargin = 0;
+            }
+
+            if (position == placeCityData.size() - 1) {
+                params.rightMargin = dpToPx(holder.itemView, 17);
+            } else {
+                params.rightMargin = 0;
+            }
+
+            if (position < placeCityData.size() - 1) {
+                params.rightMargin = dpToPx(holder.itemView, 8);
             }
 
             holder.itemView.setLayoutParams(params);

@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,6 +20,8 @@ import android.widget.TextView;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -66,59 +69,112 @@ public class MoviesScheduleFragment extends Fragment {
         cinemaType.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
         cinemaType.setAdapter(typeAdapter);
 
+        RecyclerView rvSchedule = view.findViewById(R.id.rv_movies_detail_schedule_date);
+        rvSchedule.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        ScheduleDate.ScheduleDateAdapter dateAdapter = new ScheduleDate.ScheduleDateAdapter(ScheduleDate.getScheduleDates());
+        rvSchedule.setAdapter(dateAdapter);
+
         // list cinema
+        final View[] expandedItem = {null};
+
         for (Cinema cinema : CinemaData.getCinemas()) {
-            LinearLayout linearLayout = new LinearLayout(requireContext());
 
-            linearLayout.setOrientation(LinearLayout.HORIZONTAL);
-            linearLayout.setGravity(Gravity.CENTER_VERTICAL);
-            linearLayout.setPadding(
-                    horizontalPadding,
-                    verticalPadding,
-                    horizontalPadding,
-                    verticalPadding
-            );
-            linearLayout.setBackgroundResource(R.drawable.bg_mfood_place); // ini ntar ubah expanded card
+            View item = LayoutInflater.from(requireContext()).inflate(R.layout.item_movies_expanded_card_place, container, false);
+
+            LinearLayout scheduleContainer = item.findViewById(R.id.cinema_schedule_container);
+            LinearLayout header = item.findViewById(R.id.cinema_header);
+            LinearLayout detail = item.findViewById(R.id.cinema_detail);
+            TextView cinemaName = item.findViewById(R.id.tv_cinema_name);
+            ImageView arrow = item.findViewById(R.id.iv_arrow);
+            TextView tv_format = item.findViewById(R.id.tv_movies_detail_schedule_format);
+            TextView tv_price = item.findViewById(R.id.tv_movies_detail_schedule_price);
+
+            cinemaName.setText(cinema.getName());
+
+            boolean hasSchedule = false;
+
+            for (CinemaMovieSchedule schedule : cinema.getMovieSchedules()) {
+
+                if (schedule.getMovieId() != movieId) {
+                    continue;
+                }
+
+                hasSchedule = true;
+
+                tv_format.setText(schedule.getFormat());
+                tv_price.setText("Rp " + String.format("%,d", schedule.getPrice()));
 
 
-            TextView text = new TextView(requireContext());
-            ImageView arrow = new ImageView(requireContext());
+                RecyclerView rvMoviesSchedule = item.findViewById(R.id.rv_movies_detail_schedule);
+                rvMoviesSchedule.setLayoutManager(new GridLayoutManager(requireContext(), 2));
+                rvMoviesSchedule.addItemDecoration(new MoviesActivity.GridSpacingItemDecoration(2, 5, false));
+                ShowTimeAdapter showTimeAdapter = new ShowTimeAdapter(schedule.getShowtimes());
+                rvMoviesSchedule.setAdapter(showTimeAdapter);
+            }
 
-            text.setText(cinema.getName());
-            text.setTextColor(Color.WHITE);
-            text.setTextSize(16);
+            if (hasSchedule == false) {
+                continue;
+            }
 
-            arrow.setImageResource(R.drawable.arrow_down_icon);
-            arrow.setRotation(270);
-            arrow.setImageTintList(ColorStateList.valueOf(Color.WHITE));
+            header.setOnClickListener(v -> {
 
-            LinearLayout.LayoutParams textParams =
-                    new LinearLayout.LayoutParams(
-                            0,
-                            ViewGroup.LayoutParams.WRAP_CONTENT,
-                            1
-                    );
+                if (expandedItem[0] == item) {
+                    detail.setVisibility(View.GONE);
+                    arrow.setRotation(0);
+                    expandedItem[0] = null;
+                } else {
+                    detail.setVisibility(View.VISIBLE);
+                    arrow.setRotation(180);
+                    expandedItem[0] = item;
+                }
+            });
 
-            LinearLayout.LayoutParams imageParams =
-                    new LinearLayout.LayoutParams(
-                            dpToPx(20),
-                            dpToPx(20)
-                    );
+            container.addView(item);
 
-            linearLayout.addView(text, textParams);
-            linearLayout.addView(arrow, imageParams);
-
-            LinearLayout.LayoutParams itemParams =
-                    new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    );
-
-            itemParams.bottomMargin = bottomSpacing;
-
-            container.addView(linearLayout, itemParams);
         }
 
+    }
+
+    public class ShowTimeAdapter extends RecyclerView.Adapter<ShowTimeAdapter.ShowTimeViewHolder> {
+        final List<String> showTimes;
+
+        public ShowTimeAdapter(List<String> showtimes) {
+            this.showTimes = showtimes;
+        }
+
+        public class ShowTimeViewHolder extends RecyclerView.ViewHolder {
+
+            TextView time;
+
+            public ShowTimeViewHolder(@NonNull View itemView) {
+                super(itemView);
+
+                time = itemView.findViewById(R.id.tv_showtime);
+            }
+        }
+
+        @NonNull
+        @Override
+        public ShowTimeViewHolder onCreateViewHolder(
+                @NonNull ViewGroup parent, int viewType) {
+
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_movies_detail_showtime, parent, false);
+
+            return new ShowTimeViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(
+                @NonNull ShowTimeViewHolder holder, int position) {
+
+            holder.time.setText(showTimes.get(position));
+        }
+
+        @Override
+        public int getItemCount() {
+            return showTimes.size();
+        }
     }
 
     private int dpToPx(int dp) {
