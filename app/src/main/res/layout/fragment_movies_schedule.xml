@@ -56,10 +56,9 @@
         <LinearLayout
             android:id="@+id/movies_detail_container_place"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingHorizontal="15dp"
-            android:paddingBottom="250dp"></LinearLayout>
+            android:paddingHorizontal="15dp"></LinearLayout>
     </LinearLayout>
 
 </ScrollView>

@@ -98,6 +98,12 @@ public class HomeHomeFragment extends Fragment {
             Intent intent = new Intent(requireActivity(), MfoodActivity.class);
             startActivity(intent);
         });
+
+        ImageView btnSearch = view.findViewById(R.id.btn_search);
+        btnSearch.setOnClickListener(v -> {
+            Intent intent = new Intent(requireActivity(), SearchActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void setupBanner(View root) {
