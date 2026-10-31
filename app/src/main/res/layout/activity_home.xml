@@ -14,6 +14,7 @@
         android:name="com.kelompok.cinetix.HomeMymtixFragment"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        tools:layout="@layout/fragment_home_mymtix"
         app:layout_constraintBottom_toTopOf="@+id/navbar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
