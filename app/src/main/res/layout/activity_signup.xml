@@ -45,7 +45,7 @@
         android:paddingHorizontal="20dp">
 
         <EditText
-            android:id="@+id/fullname_signup"
+            android:id="@+id/et_signup_fullname"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_marginBottom="15dp"
@@ -58,7 +58,7 @@
             android:textSize="15dp" />
 
         <EditText
-            android:id="@+id/phone_signup"
+            android:id="@+id/et_signup_phone"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_marginBottom="15dp"
@@ -71,7 +71,7 @@
             android:textSize="15dp" />
 
         <EditText
-            android:id="@+id/editTextTextEmailAddress"
+            android:id="@+id/et_signup_email"
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:layout_marginBottom="15dp"
@@ -103,35 +103,31 @@
                 android:textSize="12sp" />
 
             <RadioGroup
+                android:id="@+id/rg_signup_gender"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
 
-                <LinearLayout
+                <RadioButton
+                    android:id="@+id/rb_male"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="15dp"
+                    android:text="Male"
+                    android:textColor="#FFFFFF" />
 
-                    <RadioButton
-                        android:id="@+id/radioButton2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginRight="15dp"
-                        android:text="Male"
-                        android:textColor="#FFFFFF" />
-
-                    <RadioButton
-                        android:id="@+id/radioButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Female"
-                        android:textColor="#FFFFFF" />
-                </LinearLayout>
+                <RadioButton
+                    android:id="@+id/rb_female"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Female"
+                    android:textColor="#FFFFFF" />
 
             </RadioGroup>
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/date_of_birth_layout"
+            android:id="@+id/input_signup_birth"
             android:layout_width="match_parent"
             android:layout_height="80dp"
             android:background="@drawable/bg_input"

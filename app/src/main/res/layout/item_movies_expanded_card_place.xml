@@ -20,7 +20,7 @@
         android:paddingBottom="20dp">
 
         <TextView
-            android:id="@+id/tv_cinema_detail_movie_name"
+            android:id="@+id/tv_movies_detail_cinema"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

@@ -16,6 +16,9 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -114,13 +117,36 @@ public class CinemaDetailActivity extends AppCompatActivity {
 
 
             header.setOnClickListener(v -> {
+
+                AutoTransition transition = new AutoTransition();
+                transition.setDuration(300);
+
                 if (expandedItem[0] == item) {
+
+                    TransitionManager.beginDelayedTransition(
+                            containerFilm, transition
+                    );
+
                     detail.setVisibility(View.GONE);
-                    arrow.setRotation(0);
+                    arrow.animate()
+                            .rotation(0)
+                            .setDuration(300)
+                            .start();
+
                     expandedItem[0] = null;
                 } else {
+
+                    TransitionManager.beginDelayedTransition(
+                            containerFilm, transition
+                    );
+
                     detail.setVisibility(View.VISIBLE);
-                    arrow.setRotation(180);
+
+                    arrow.animate()
+                            .rotation(180)
+                            .setDuration(300)
+                            .start();
+
                     expandedItem[0] = item;
                 }
             });

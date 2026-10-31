@@ -87,7 +87,7 @@
             android:textStyle="bold" />
 
         <EditText
-            android:id="@+id/phone_login"
+            android:id="@+id/et_phone_number"
             android:layout_width="match_parent"
             android:layout_height="65dp"
             android:layout_marginBottom="25dp"
@@ -101,7 +101,7 @@
             tools:ignore="TextSizeCheck" />
 
         <Button
-            android:id="@+id/login_btn"
+            android:id="@+id/btn_login_login"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginBottom="25dp"
@@ -126,7 +126,7 @@
                 tools:ignore="TextSizeCheck" />
 
             <TextView
-                android:id="@+id/signUp"
+                android:id="@+id/tv_sign_up"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Make an account"

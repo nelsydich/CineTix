@@ -4,8 +4,8 @@
 
     <gradient
         android:startColor="#030303"
-        android:centerColor="#0a1819"
+        android:centerColor="#132a2b"
         android:endColor="#112e36"
-        android:angle="235" />
+        android:angle="270" />
 
 </shape>

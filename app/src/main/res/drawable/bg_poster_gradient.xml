@@ -13,7 +13,7 @@
                 android:type="linear"
                 android:angle="235"
                 android:startColor="#00030303"
-                android:centerColor="#FF0a1819"
+                android:centerColor="#FF132a2b"
                 android:endColor="#FF112e36"/>
         </shape>
     </item>

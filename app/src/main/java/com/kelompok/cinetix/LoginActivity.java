@@ -3,7 +3,9 @@ package com.kelompok.cinetix;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,8 +26,9 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
 
-        TextView signUpButton = findViewById(R.id.signUp);
-        Button loginButton = findViewById(R.id.login_btn);
+        TextView signUpButton = findViewById(R.id.tv_sign_up);
+        EditText phoneNumber = findViewById(R.id.et_phone_number);
+        Button loginButton = findViewById(R.id.btn_login_login);
 
         signUpButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, SignupActivity.class);
@@ -33,6 +36,16 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         loginButton.setOnClickListener(v -> {
+
+            if (phoneNumber.length() == 0) {
+                Toast.makeText(this, "Mohon mengisi nomor telepon pada field yang tersedia", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (phoneNumber.length() < 10) {
+                Toast.makeText(this, "Nomor telepon tidak boleh kurang dari 10 angkat", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             Intent intent = new Intent(this, HomeActivity.class);
             startActivity(intent);
         });

@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.TextView;
 
 import org.jspecify.annotations.NonNull;
@@ -39,7 +38,7 @@ public class HomeMymtixFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        TextView loginButton = view.findViewById(R.id.btnLogin);
+        TextView loginButton = view.findViewById(R.id.btn_login_profile);
 
         loginButton.setOnClickListener(v -> {
             Intent intent = new Intent(view.getContext(), LoginActivity.class);

@@ -7,6 +7,8 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -84,7 +86,7 @@ public class MoviesScheduleFragment extends Fragment {
 
             LinearLayout header = item.findViewById(R.id.movies_header);
             LinearLayout detail = item.findViewById(R.id.movies_detail);
-            TextView cinemaName = item.findViewById(R.id.tv_cinema_detail_name);
+            TextView cinemaName = item.findViewById(R.id.tv_movies_detail_cinema);
             ImageView arrow = item.findViewById(R.id.iv_arrow);
             TextView tv_format = item.findViewById(R.id.tv_movies_detail_schedule_format);
             TextView tv_price = item.findViewById(R.id.tv_movies_detail_schedule_price);
@@ -118,13 +120,32 @@ public class MoviesScheduleFragment extends Fragment {
 
             header.setOnClickListener(v -> {
 
+                AutoTransition transition = new AutoTransition();
+                transition.setDuration(300);
+
                 if (expandedItem[0] == item) {
+
+                    TransitionManager.beginDelayedTransition(
+                            container, transition
+                    );
+
                     detail.setVisibility(View.GONE);
-                    arrow.setRotation(0);
+                    arrow.animate()
+                            .rotation(0)
+                            .setDuration(300)
+                            .start();
                     expandedItem[0] = null;
                 } else {
+
+                    TransitionManager.beginDelayedTransition(
+                            container, transition
+                    );
+
                     detail.setVisibility(View.VISIBLE);
-                    arrow.setRotation(180);
+                    arrow.animate()
+                            .rotation(180)
+                            .setDuration(300)
+                            .start();
                     expandedItem[0] = item;
                 }
             });
