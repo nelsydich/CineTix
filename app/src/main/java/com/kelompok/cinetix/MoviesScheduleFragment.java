@@ -1,7 +1,5 @@
 package com.kelompok.cinetix;
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -9,7 +7,6 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,8 +17,6 @@ import android.widget.TextView;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -64,6 +59,7 @@ public class MoviesScheduleFragment extends Fragment {
 
         Movie movie = getMovieById(movieId);
         List<String> cinemaTypeData = movie.getCinemaType();
+
         RecyclerView cinemaType = view.findViewById(R.id.rv_movies_detail_cinema_type);
         CinemaActivity.CinemaTypeImageAdapter typeAdapter = new CinemaActivity.CinemaTypeImageAdapter(cinemaTypeData);
         cinemaType.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
@@ -81,9 +77,8 @@ public class MoviesScheduleFragment extends Fragment {
 
             View item = LayoutInflater.from(requireContext()).inflate(R.layout.item_movies_expanded_card_place, container, false);
 
-            LinearLayout scheduleContainer = item.findViewById(R.id.cinema_schedule_container);
-            LinearLayout header = item.findViewById(R.id.cinema_header);
-            LinearLayout detail = item.findViewById(R.id.cinema_detail);
+            LinearLayout header = item.findViewById(R.id.movies_header);
+            LinearLayout detail = item.findViewById(R.id.movies_detail);
             TextView cinemaName = item.findViewById(R.id.tv_cinema_name);
             ImageView arrow = item.findViewById(R.id.iv_arrow);
             TextView tv_format = item.findViewById(R.id.tv_movies_detail_schedule_format);
@@ -135,7 +130,7 @@ public class MoviesScheduleFragment extends Fragment {
 
     }
 
-    public class ShowTimeAdapter extends RecyclerView.Adapter<ShowTimeAdapter.ShowTimeViewHolder> {
+    public static class ShowTimeAdapter extends RecyclerView.Adapter<ShowTimeAdapter.ShowTimeViewHolder> {
         final List<String> showTimes;
 
         public ShowTimeAdapter(List<String> showtimes) {

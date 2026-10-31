@@ -99,6 +99,7 @@ public class CinemaActivity extends AppCompatActivity {
 
             holder.itemView.setOnClickListener(v -> {
                 Intent intent = new Intent(holder.itemView.getContext(), CinemaDetailActivity.class);
+                intent.putExtra("cinema_id", cinema.getId());
                 holder.itemView.getContext().startActivity(intent);
             });
         }

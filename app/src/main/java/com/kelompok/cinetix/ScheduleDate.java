@@ -34,7 +34,7 @@ public class ScheduleDate {
 
         LocalDate today = LocalDate.now();
 
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 8; i++) {
             scheduleDates.add(new ScheduleDate(today.plusDays(i)));
         }
 

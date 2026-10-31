@@ -1,12 +1,25 @@
 package com.kelompok.cinetix;
 
+import android.media.Image;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 public class CinemaDetailActivity extends AppCompatActivity {
 
@@ -20,5 +33,114 @@ public class CinemaDetailActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        int cinemaId = getIntent().getIntExtra("cinema_id", -1);
+
+        Cinema cinema = getCinemaById(cinemaId);
+        List<String> cinemaTypeData = cinema.getCinemaType();
+
+        RecyclerView rvDate = findViewById(R.id.rv_cinema_detail_date);
+        RecyclerView rvType = findViewById(R.id.rv_cinema_detail_type);
+        LinearLayout containerFilm = findViewById(R.id.container_cinema_detail_film);
+
+        rvDate.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        ScheduleDate.ScheduleDateAdapter scheduleDateAdapter = new ScheduleDate.ScheduleDateAdapter(ScheduleDate.getScheduleDates());
+        rvDate.setAdapter(scheduleDateAdapter);
+
+        rvType.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        CinemaActivity.CinemaTypeImageAdapter typeAdapter = new CinemaActivity.CinemaTypeImageAdapter(cinemaTypeData);
+        rvType.setAdapter(typeAdapter);
+
+        final View[] expandedItem = {null};
+
+        for (Movie movie : MovieData.getMovies()) {
+
+            CinemaMovieSchedule selectedSchedule = null;
+
+            for (CinemaMovieSchedule schedule : cinema.getMovieSchedules()) {
+                if (schedule.getMovieId() == movie.getId()) {
+                    selectedSchedule = schedule;
+                    break;
+                }
+            }
+
+            if (selectedSchedule == null) {
+                continue;
+            }
+
+            View item = LayoutInflater.from(this).inflate(R.layout.item_cinema_expanded_card_movie, containerFilm, false);
+
+            LinearLayout header = item.findViewById(R.id.cinema_header);
+            LinearLayout detail = item.findViewById(R.id.cinema_detail);
+            TextView tv_title = item.findViewById(R.id.tv_cinema_name);
+            TextView tv_genre = item.findViewById(R.id.tv_cinema_detail_genre);
+            TextView tv_duration = item.findViewById(R.id.tv_cinema_detail_duration);
+            TextView tv_format_header = item.findViewById(R.id.tv_cinema_detail_format);
+            TextView tv_price = item.findViewById(R.id.tv_cinema_detail_schedule_price);
+            ImageView iv_poster = item.findViewById(R.id.iv_cinema_detail_poster);
+            ImageView arrow = item.findViewById(R.id.iv_cinema_arrow);
+            TextView tv_age_rating = item.findViewById(R.id.tv_cinema_detail_age_rating);
+            TextView tv_format_schedule = item.findViewById(R.id.tv_cinema_detail_schedule_format);
+            RecyclerView rvSchedule =
+                    item.findViewById(R.id.rv_cinema_detail_schedule);
+
+            tv_title.setText(movie.getTitle());
+            tv_genre.setText(movie.getGenre());
+            tv_duration.setText(formatDuration(movie.getDuration()));
+            tv_age_rating.setText(movie.getAgeRating());
+            tv_format_header.setText(movie.getFormat());
+            iv_poster.setImageResource(movie.getPosterRes());
+
+            tv_format_schedule.setText(selectedSchedule.getFormat());
+
+            tv_price.setText(
+                    "Rp " + String.format(
+                            Locale.getDefault(),
+                            "%,d",
+                            selectedSchedule.getPrice()
+                    )
+            );
+
+            rvSchedule.setLayoutManager(new GridLayoutManager(this, 2));
+            rvSchedule.addItemDecoration(new MoviesActivity.GridSpacingItemDecoration(2, 5, false));
+            MoviesScheduleFragment.ShowTimeAdapter showTimeAdapter = new MoviesScheduleFragment.ShowTimeAdapter(selectedSchedule.getShowtimes());
+            rvSchedule.setAdapter(showTimeAdapter);
+
+
+            header.setOnClickListener(v -> {
+                if (expandedItem[0] == item) {
+                    detail.setVisibility(View.GONE);
+                    arrow.setRotation(0);
+                    expandedItem[0] = null;
+                } else {
+                    detail.setVisibility(View.VISIBLE);
+                    arrow.setRotation(180);
+                    expandedItem[0] = item;
+                }
+            });
+
+            containerFilm.addView(item);
+
+        }
+
+    }
+
+    public Cinema getCinemaById(int id) {
+        List<Cinema> allCinemas = CinemaData.getCinemas();
+
+        for (Cinema cinema : allCinemas) {
+            if (cinema.getId() == id) {
+                return cinema;
+            }
+        }
+
+        return null;
+    }
+
+    private String formatDuration(int minutes) {
+        int hours = minutes / 60;
+        int remainingMinutes = minutes % 60;
+
+        return hours + "h " + remainingMinutes + "m";
     }
 }

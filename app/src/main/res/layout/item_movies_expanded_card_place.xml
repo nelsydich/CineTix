@@ -10,7 +10,7 @@
 
     <!-- HEADER -->
     <LinearLayout
-        android:id="@+id/cinema_header"
+        android:id="@+id/movies_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
@@ -40,7 +40,7 @@
 
     <!-- DETAIL -->
     <LinearLayout
-        android:id="@+id/cinema_detail"
+        android:id="@+id/movies_detail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -85,7 +85,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Reguler 2D"
+                android:text="Regular 2D"
                 android:textSize="15sp" />
 
             <TextView
