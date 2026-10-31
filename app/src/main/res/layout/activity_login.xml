@@ -126,10 +126,9 @@
                 tools:ignore="TextSizeCheck" />
 
             <TextView
-                android:id="@+id/textView6"
+                android:id="@+id/signUp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="Make an account"
                 android:textColor="#47f5d8"
                 android:textSize="13dp"

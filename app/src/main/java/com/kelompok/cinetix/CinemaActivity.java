@@ -93,7 +93,12 @@ public class CinemaActivity extends AppCompatActivity {
 
             holder.cinemaName.setText(cinema.getName());
 
-            holder.rvCinemaName.setLayoutManager(new LinearLayoutManager(holder.itemView.getContext(), LinearLayoutManager.HORIZONTAL, false));
+            holder.rvCinemaName.setLayoutManager(new LinearLayoutManager(holder.itemView.getContext(), LinearLayoutManager.HORIZONTAL, false) {
+                @Override
+                public boolean canScrollHorizontally() {
+                    return false;
+                }
+            });
 
             holder.rvCinemaName.setAdapter(new CinemaTypeImageAdapter(cinema.getCinemaType()));
 

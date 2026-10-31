@@ -62,7 +62,12 @@ public class MoviesScheduleFragment extends Fragment {
 
         RecyclerView cinemaType = view.findViewById(R.id.rv_movies_detail_cinema_type);
         CinemaActivity.CinemaTypeImageAdapter typeAdapter = new CinemaActivity.CinemaTypeImageAdapter(cinemaTypeData);
-        cinemaType.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        cinemaType.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false) {
+            @Override
+            public boolean canScrollHorizontally() {
+                return false;
+            }
+        });
         cinemaType.setAdapter(typeAdapter);
 
         RecyclerView rvSchedule = view.findViewById(R.id.rv_movies_detail_schedule_date);
@@ -79,7 +84,7 @@ public class MoviesScheduleFragment extends Fragment {
 
             LinearLayout header = item.findViewById(R.id.movies_header);
             LinearLayout detail = item.findViewById(R.id.movies_detail);
-            TextView cinemaName = item.findViewById(R.id.tv_cinema_name);
+            TextView cinemaName = item.findViewById(R.id.tv_cinema_detail_name);
             ImageView arrow = item.findViewById(R.id.iv_arrow);
             TextView tv_format = item.findViewById(R.id.tv_movies_detail_schedule_format);
             TextView tv_price = item.findViewById(R.id.tv_movies_detail_schedule_price);

@@ -1,6 +1,5 @@
 package com.kelompok.cinetix;
 
-import android.media.Image;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,7 +16,6 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -39,6 +37,9 @@ public class CinemaDetailActivity extends AppCompatActivity {
         Cinema cinema = getCinemaById(cinemaId);
         List<String> cinemaTypeData = cinema.getCinemaType();
 
+        TextView cinemaName = findViewById(R.id.tv_cinema_detail_name);
+        cinemaName.setText(cinema.getName());
+
         RecyclerView rvDate = findViewById(R.id.rv_cinema_detail_date);
         RecyclerView rvType = findViewById(R.id.rv_cinema_detail_type);
         LinearLayout containerFilm = findViewById(R.id.container_cinema_detail_film);
@@ -47,7 +48,12 @@ public class CinemaDetailActivity extends AppCompatActivity {
         ScheduleDate.ScheduleDateAdapter scheduleDateAdapter = new ScheduleDate.ScheduleDateAdapter(ScheduleDate.getScheduleDates());
         rvDate.setAdapter(scheduleDateAdapter);
 
-        rvType.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        rvType.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false) {
+            @Override
+            public boolean canScrollHorizontally() {
+                return false;
+            }
+        });
         CinemaActivity.CinemaTypeImageAdapter typeAdapter = new CinemaActivity.CinemaTypeImageAdapter(cinemaTypeData);
         rvType.setAdapter(typeAdapter);
 
@@ -72,7 +78,7 @@ public class CinemaDetailActivity extends AppCompatActivity {
 
             LinearLayout header = item.findViewById(R.id.cinema_header);
             LinearLayout detail = item.findViewById(R.id.cinema_detail);
-            TextView tv_title = item.findViewById(R.id.tv_cinema_name);
+            TextView tv_title = item.findViewById(R.id.tv_cinema_detail_movie_name);
             TextView tv_genre = item.findViewById(R.id.tv_cinema_detail_genre);
             TextView tv_duration = item.findViewById(R.id.tv_cinema_detail_duration);
             TextView tv_format_header = item.findViewById(R.id.tv_cinema_detail_format);
