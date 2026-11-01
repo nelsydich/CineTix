@@ -1,5 +1,6 @@
 package com.kelompok.cinetix;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -26,9 +27,10 @@ import java.util.List;
 
 /**
  * Halaman 2 m.food: menu XXI Café untuk satu bioskop.
- * Materi: Bundle (menerima data bioskop), Threading (banner bergeser otomatis dengan Handler).
+ * Materi: Bundle (menerima data bioskop), Threading (banner bergeser otomatis dengan Handler),
+ * Fragment (MfoodFoodDetailSheet untuk detail menu, MfoodPickupTimeSheet untuk jam ambil).
  */
-public class MfoodCafeActivity extends AppCompatActivity {
+public class MfoodCafeActivity extends AppCompatActivity implements MfoodFoodDetailSheet.Listener, MfoodPickupTimeSheet.Listener {
 
     private static final long BANNER_INTERVAL_MS = 3000;
 
@@ -89,9 +91,35 @@ public class MfoodCafeActivity extends AppCompatActivity {
         setupCategories();
         setupMenu();
 
-        findViewById(R.id.btnContinue).setOnClickListener(v ->
-                // TODO: lanjut ke bottom sheet "Choose a pick up time for today" (tahap berikutnya)
-                Toast.makeText(this, "Pilih jam ambil: dibuat di tahap berikutnya", Toast.LENGTH_SHORT).show());
+        // Continue -> loading kutipan film (Threading) -> bottom sheet pilih jam ambil
+        findViewById(R.id.btnContinue).setOnClickListener(v -> {
+            if (MfoodCart.get().isEmpty()) return;
+            MfoodLoadingQuote.show(this, this::openPickupTime);
+        });
+    }
+
+    /** FRAGMENT: bottom sheet "Choose a pick up time for today". */
+    private void openPickupTime() {
+        if (getSupportFragmentManager().findFragmentByTag(MfoodPickupTimeSheet.TAG) != null) return;
+        new MfoodPickupTimeSheet().show(getSupportFragmentManager(), MfoodPickupTimeSheet.TAG);
+    }
+
+    /**
+     * Dipanggil MfoodPickupTimeSheet setelah tombol Next ditekan.
+     * Loading kutipan film lagi, lalu buka halaman Order confirmation dengan INTENT + BUNDLE.
+     */
+    @Override
+    public void onPickupTimeChosen(String time, boolean pickupNow) {
+        MfoodCart.get().setPickup(time, pickupNow);
+        MfoodLoadingQuote.show(this, () -> {
+            Bundle bundle = new Bundle();
+            bundle.putString(MfoodOrderConfirmationActivity.EXTRA_CINEMA_NAME, cinema.getName());
+            bundle.putString(MfoodOrderConfirmationActivity.EXTRA_PICKUP_TIME, time);
+
+            Intent intent = new Intent(this, MfoodOrderConfirmationActivity.class);
+            intent.putExtras(bundle);
+            startActivity(intent);
+        });
     }
 
     /** BUNDLE: ambil id bioskop yang dikirim MfoodActivity. */
@@ -193,35 +221,44 @@ public class MfoodCafeActivity extends AppCompatActivity {
         menuAdapter = new MfoodMenuAdapter(new MfoodMenuAdapter.MenuActionListener() {
             @Override
             public void onAdd(MfoodMenuItem item) {
-                // TODO: tahap berikutnya buka bottom sheet detail menu (pilihan minuman/popcorn)
-                MfoodCart.get().add(item.getId());
-                refreshMenuAndCart();
+                openFoodDetail(item);
             }
 
             @Override
             public void onPlus(MfoodMenuItem item) {
-                MfoodCart.get().add(item.getId());
+                MfoodCart.get().increase(item.getId());
                 refreshMenuAndCart();
             }
 
             @Override
             public void onMinus(MfoodMenuItem item) {
-                MfoodCart.get().remove(item.getId());
+                MfoodCart.get().decrease(item.getId());
                 refreshMenuAndCart();
             }
 
             @Override
             public void onEdit(MfoodMenuItem item) {
-                // TODO: tahap berikutnya buka lagi bottom sheet detail menu untuk item ini
-                Toast.makeText(MfoodCafeActivity.this,
-                        "Ubah pilihan " + item.getName() + ": dibuat di tahap berikutnya",
-                        Toast.LENGTH_SHORT).show();
+                openFoodDetail(item);
             }
         });
 
         rvMenu.setLayoutManager(new LinearLayoutManager(this));
         rvMenu.setAdapter(menuAdapter);
         menuAdapter.submit(selectedCategory, MfoodMenuData.getByCategory(selectedCategory));
+    }
+
+    /** FRAGMENT + BUNDLE: buka bottom sheet detail menu dengan membawa id menu. */
+    private void openFoodDetail(MfoodMenuItem item) {
+        // Cegah sheet terbuka dua kali jika tombol ditekan cepat berulang
+        if (getSupportFragmentManager().findFragmentByTag(MfoodFoodDetailSheet.TAG) != null) return;
+        MfoodFoodDetailSheet.newInstance(item.getId())
+                .show(getSupportFragmentManager(), MfoodFoodDetailSheet.TAG);
+    }
+
+    /** Dipanggil MfoodFoodDetailSheet setelah menu disimpan ke keranjang. */
+    @Override
+    public void onCartUpdated() {
+        refreshMenuAndCart();
     }
 
     private void selectCategory(String category) {

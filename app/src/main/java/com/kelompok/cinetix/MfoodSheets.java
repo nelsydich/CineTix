@@ -92,6 +92,54 @@ public final class MfoodSheets {
         dialog.show();
     }
 
+    /**
+     * Bottom sheet konfirmasi sebelum membayar:
+     * "Check your order status in m.tix after payment..." dengan tombol Cancel / Yes, I understand.
+     */
+    public static void showPayConfirm(Activity activity, Runnable onYes) {
+        BottomSheetDialog dialog = new BottomSheetDialog(activity);
+        View view = LayoutInflater.from(activity).inflate(R.layout.sheet_mfood_pay_confirm, null);
+        view.findViewById(R.id.btnPayCancel).setOnClickListener(v -> dialog.dismiss());
+        view.findViewById(R.id.btnPayYes).setOnClickListener(v -> {
+            dialog.dismiss();
+            onYes.run();
+        });
+        dialog.setContentView(view);
+        MfoodUi.prepareSheet(dialog);
+        dialog.show();
+    }
+
+    /** Bottom sheet "Order details" di halaman Payment: daftar pesanan dan total. */
+    public static void showOrderDetails(Activity activity) {
+        BottomSheetDialog dialog = new BottomSheetDialog(activity);
+        View view = LayoutInflater.from(activity).inflate(R.layout.sheet_mfood_options, null);
+        ((TextView) view.findViewById(R.id.tvSheetTitle)).setText("Order details");
+        view.findViewById(R.id.btnCloseSheet).setOnClickListener(v -> dialog.dismiss());
+
+        LinearLayout container = view.findViewById(R.id.layoutOptions);
+        MfoodCart cart = MfoodCart.get();
+        for (MfoodCartLine line : cart.getLines()) {
+            MfoodMenuItem item = line.getItem();
+            if (item == null) continue;
+            View row = LayoutInflater.from(activity).inflate(R.layout.item_mfood_sheet_option, container, false);
+            ((TextView) row.findViewById(R.id.tvOption)).setText(
+                    line.getQuantity() + "x  " + item.getName() + "   " + MfoodUi.rupiah(line.getLineTotal()));
+            row.setClickable(false);
+            container.addView(row);
+        }
+        View totalRow = LayoutInflater.from(activity).inflate(R.layout.item_mfood_sheet_option, container, false);
+        TextView total = totalRow.findViewById(R.id.tvOption);
+        total.setText("Total payment   " + MfoodUi.rupiah(cart.getTotalPrice()));
+        total.setTextColor(Color.parseColor("#6ED3C7"));
+        total.setTypeface(null, Typeface.BOLD);
+        totalRow.setClickable(false);
+        container.addView(totalRow);
+
+        dialog.setContentView(view);
+        MfoodUi.prepareSheet(dialog);
+        dialog.show();
+    }
+
     /** Tulisan "Cinema XXI": "Cinema" serif miring, "XXI" serif tebal sedikit lebih besar. */
     private static SpannableString cinemaXxiText() {
         SpannableString text = new SpannableString("Cinema XXI");

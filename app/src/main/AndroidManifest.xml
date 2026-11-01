@@ -49,6 +49,12 @@
             android:name=".MfoodCafeActivity"
             android:exported="false" />
         <activity
+            android:name=".MfoodOrderConfirmationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MfoodPaymentActivity"
+            android:exported="false" />
+        <activity
             android:name=".MoviesDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

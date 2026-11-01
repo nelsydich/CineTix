@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Style khusus fitur m.food (file terpisah agar tidak bentrok dengan themes.xml tim) -->
+<resources>
+    <!-- Sudut lengkung hanya di atas (gambar di bottom sheet detail menu) -->
+    <style name="MfoodTopRounded">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+</resources>
