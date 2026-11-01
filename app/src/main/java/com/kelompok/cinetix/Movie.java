@@ -95,7 +95,7 @@ class MovieData {
                 119,
                 "13+",
                 "Empat sekawan penjaga rumah hantu di pasar malam berusaha mencari cara menyulap wahana mereka agar tidak bangkrut.",
-                R.drawable.poster_1,
+                R.drawable.agaklaen,
                 "01 Feb 2024",
                 false,
                 List.of("cinema_xxi_logo", "the_premiere_logo")
@@ -109,7 +109,7 @@ class MovieData {
                 119,
                 "13+",
                 "Paul Atreides bersatu kembali dengan Chani dan kaum Fremen saat dia melakukan pembalasan terhadap para konspirator yang menghancurkan keluarganya.",
-                R.drawable.poster_2,
+                R.drawable.dunepart2,
                 "28 Feb 2024",
                 false,
                 List.of("cinema_xxi_logo")
@@ -123,7 +123,7 @@ class MovieData {
                 119,
                 "13+",
                 "Po ditunjuk untuk menjadi Pemimpin Spiritual Lembah Kedamaian dan harus menemukan serta melatih Dragon Warrior baru.",
-                R.drawable.poster_3,
+                R.drawable.kungfu4,
                 "03 Mar 2024",
                 false,
                 List.of("cinema_xxi_logo")
@@ -143,7 +143,7 @@ class MovieData {
                 119,
                 "13+",
                 "Kembali ke dalam pikiran Riley yang baru menginjak usia remaja.",
-                R.drawable.poster_1,
+                R.drawable.insideout2,
                 "14 Jun 2026",
                 true,
                 List.of("cinema_xxi_logo", "the_premiere_logo")
@@ -157,7 +157,7 @@ class MovieData {
                 119,
                 "13+",
                 "Wolverine yang sedang pulih dari cedera bertemu dengan Deadpool.",
-                R.drawable.poster_2,
+                R.drawable.deadpoolwolfrine,
                 "26 Jul 2026",
                 true,
                 List.of("cinema_xxi_logo")
@@ -171,13 +171,27 @@ class MovieData {
                 119,
                 "13+",
                 "Kisah Lucius, putra Lucilla yang mengagumi Maximus sejak kecil.",
-                R.drawable.poster_3,
+                R.drawable.gladiator2,
                 "22 Nov 2026",
                 true,
                 List.of("cinema_xxi_logo", "the_premiere_logo")
         ));
         movies.add(new Movie(
                 7,
+                "Avenger Doomsday",
+                "2D" ,
+                "Coming soon",
+                "Adventure, Action, Heroic",
+                119,
+                "13+",
+                "Ancaman baru datang dari Dr. Doom. Bagaimana Avengers bisa melindungi semesta?",
+                R.drawable.avengers_doomsday,
+                "18 Des 2026",
+                true,
+                List.of("cinema_xxi_logo")
+        ));
+        movies.add(new Movie(
+                8,
                 "Mufasa: The Lion King",
                 "2D" ,
                 "Coming soon",
@@ -185,7 +199,7 @@ class MovieData {
                 119,
                 "13+",
                 "Kisah asal-usul Mufasa menjadi raja Pride Lands yang legendaris.",
-                R.drawable.poster_1,
+                R.drawable.mufasa,
                 "20 Des 2026",
                 true,
                 List.of("cinema_xxi_logo")
