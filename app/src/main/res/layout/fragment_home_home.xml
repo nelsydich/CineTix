@@ -38,7 +38,7 @@
                 app:srcCompat="@drawable/m_tix_logo" />
 
             <TextView
-                android:id="@+id/textView15"
+                android:id="@+id/tv_movies_details_director"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="1dp"
@@ -82,7 +82,7 @@
                 app:tint="@color/white" />
 
             <TextView
-                android:id="@+id/textView17"
+                android:id="@+id/tv_movies_details_writers"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="10dp"
@@ -213,7 +213,7 @@
                     </com.google.android.material.card.MaterialCardView>
 
                     <TextView
-                        android:id="@+id/textView19"
+                        android:id="@+id/tv_movies_details_production"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Movies"

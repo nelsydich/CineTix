@@ -78,7 +78,7 @@ class CinemaMovieSchedule {
 
 class CinemaData {
 
-    // Helper untuk membuat jadwal film
+
     private static CinemaMovieSchedule schedule(
             int movieId,
             String format,
@@ -93,7 +93,7 @@ class CinemaData {
         );
     }
 
-    // Helper untuk membuat data bioskop
+
     private static Cinema createCinema(
             int id,
             String name,
@@ -112,7 +112,7 @@ class CinemaData {
 
         List<Cinema> cinemas = new ArrayList<>();
 
-        // 1. AEON MALL TANJUNG BARAT XXI
+
         cinemas.add(createCinema(
                 1, "AEON MALL TANJUNG BARAT XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -123,7 +123,7 @@ class CinemaData {
                 schedule(16, "IMAX", 75000, "12:00", "15:30", "19:00")
         ));
 
-        // 2. AGORA MALL XXI
+
         cinemas.add(createCinema(
                 2, "AGORA MALL XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo", "imax_logo"),
@@ -134,7 +134,6 @@ class CinemaData {
                 schedule(17, "IMAX", 85000, "13:30", "17:00", "20:30")
         ));
 
-        // 3. ARION XXI
         cinemas.add(createCinema(
                 3, "ARION XXI",
                 List.of("cinema_xxi_logo"),
@@ -144,7 +143,7 @@ class CinemaData {
                 schedule(8, "Regular 2D", 50000, "14:00", "17:00", "20:00")
         ));
 
-        // 4. ARTHA GADING XXI
+
         cinemas.add(createCinema(
                 4, "ARTHA GADING XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -156,7 +155,6 @@ class CinemaData {
                 schedule(19, "Regular 2D", 45000, "14:00", "16:00", "18:00")
         ));
 
-        // 5. BASSURA XXI
         cinemas.add(createCinema(
                 5, "BASSURA XXI",
                 List.of("cinema_xxi_logo"),
@@ -166,7 +164,7 @@ class CinemaData {
                 schedule(10, "Regular 2D", 50000, "14:00", "17:00", "20:00")
         ));
 
-        // 6. BAYWALK PLUIT XXI
+
         cinemas.add(createCinema(
                 6, "BAYWALK PLUIT XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -178,7 +176,7 @@ class CinemaData {
                 schedule(20, "Regular 3D", 65000, "14:00", "17:00", "20:00")
         ));
 
-        // 7. BLOK M SQUARE XXI
+
         cinemas.add(createCinema(
                 7, "BLOK M SQUARE XXI",
                 List.of("cinema_xxi_logo"),
@@ -188,7 +186,7 @@ class CinemaData {
                 schedule(12, "Regular 2D", 50000, "12:30", "15:30", "18:30")
         ));
 
-        // 8. BLOK M XXI
+
         cinemas.add(createCinema(
                 8, "BLOK M XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -199,7 +197,6 @@ class CinemaData {
                 schedule(21, "Regular 2D", 50000, "13:30", "16:30", "19:30")
         ));
 
-        // 9. CIJANTUNG XXI
         cinemas.add(createCinema(
                 9, "CIJANTUNG XXI",
                 List.of("cinema_xxi_logo"),
@@ -209,7 +206,6 @@ class CinemaData {
                 schedule(14, "Regular 2D", 45000, "14:00", "16:30", "19:00")
         ));
 
-        // 10. CIPINANG XXI
         cinemas.add(createCinema(
                 10, "CIPINANG XXI",
                 List.of("cinema_xxi_logo"),
@@ -220,7 +216,7 @@ class CinemaData {
                 schedule(22, "Regular 3D", 60000, "13:30", "16:30", "19:30")
         ));
 
-        // 11. CIPLAZ CENGKARENG XXI
+
         cinemas.add(createCinema(
                 11, "CIPLAZ CENGKARENG XXI",
                 List.of("cinema_xxi_logo"),
@@ -230,7 +226,7 @@ class CinemaData {
                 schedule(15, "Regular 2D", 45000, "14:00", "16:00", "18:00")
         ));
 
-        // 12. CIPLAZ KLENDER XXI
+
         cinemas.add(createCinema(
                 12, "CIPLAZ KLENDER XXI",
                 List.of("cinema_xxi_logo"),
@@ -241,7 +237,7 @@ class CinemaData {
                 schedule(23, "Regular 2D", 50000, "13:30", "16:30", "19:30")
         ));
 
-        // 13. CITRA XPERIENCE XXI
+
         cinemas.add(createCinema(
                 13, "CITRA XPERIENCE XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -253,7 +249,6 @@ class CinemaData {
                 schedule(24, "Regular 3D", 65000, "14:30", "17:30", "20:30")
         ));
 
-        // 14. CITRA XXI
         cinemas.add(createCinema(
                 14, "CITRA XXI",
                 List.of("cinema_xxi_logo"),
@@ -263,7 +258,7 @@ class CinemaData {
                 schedule(14, "Regular 2D", 45000, "14:00", "16:30", "19:00")
         ));
 
-        // 15. CITY PLAZA JATINEGARA XXI
+
         cinemas.add(createCinema(
                 15, "CITY PLAZA JATINEGARA XXI",
                 List.of("cinema_xxi_logo"),
@@ -274,7 +269,7 @@ class CinemaData {
                 schedule(25, "Regular 2D", 50000, "13:30", "16:30", "19:30")
         ));
 
-        // 16. DAAN MOGOT XXI
+
         cinemas.add(createCinema(
                 16, "DAAN MOGOT XXI",
                 List.of("cinema_xxi_logo"),
@@ -284,7 +279,6 @@ class CinemaData {
                 schedule(13, "Regular 2D", 50000, "14:00", "17:00", "20:00")
         ));
 
-        // 17. DJAKARTA XXI
         cinemas.add(createCinema(
                 17, "DJAKARTA XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -296,7 +290,7 @@ class CinemaData {
                 schedule(26, "Regular 3D", 70000, "14:30", "17:30", "20:30")
         ));
 
-        // 18. EMPORIUM PLUIT XXI
+
         cinemas.add(createCinema(
                 18, "EMPORIUM PLUIT XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -308,7 +302,7 @@ class CinemaData {
                 schedule(20, "The Premiere", 120000, "14:30", "17:30", "20:30")
         ));
 
-        // 19. GANDARIA CITY XXI
+
         cinemas.add(createCinema(
                 19, "GANDARIA CITY XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo", "imax_logo"),
@@ -321,7 +315,7 @@ class CinemaData {
                 schedule(29, "IMAX", 90000, "12:15", "15:45", "19:15")
         ));
 
-        // 20. GRAND INDONESIA XXI
+
         cinemas.add(createCinema(
                 20, "GRAND INDONESIA XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo", "imax_logo"),
@@ -335,7 +329,7 @@ class CinemaData {
                 schedule(29, "IMAX", 95000, "12:45", "16:15", "19:45")
         ));
 
-        // 21. KOTA KASABLANKA XXI
+
         cinemas.add(createCinema(
                 21, "KOTA KASABLANKA XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -347,7 +341,7 @@ class CinemaData {
                 schedule(18, "Regular 2D", 60000, "14:30", "17:30", "20:30")
         ));
 
-        // 22. MALL KELAPA GADING XXI
+
         cinemas.add(createCinema(
                 22, "MALL KELAPA GADING XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo", "imax_logo"),
@@ -360,7 +354,7 @@ class CinemaData {
                 schedule(22, "The Premiere", 140000, "12:15", "15:15", "18:15")
         ));
 
-        // 23. PONDOK INDAH MALL XXI
+
         cinemas.add(createCinema(
                 23, "PONDOK INDAH MALL XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo", "imax_logo"),
@@ -373,7 +367,7 @@ class CinemaData {
                 schedule(25, "The Premiere", 150000, "12:15", "15:15", "18:15")
         ));
 
-        // 24. PLAZA SENAYAN XXI
+
         cinemas.add(createCinema(
                 24, "PLAZA SENAYAN XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -384,7 +378,7 @@ class CinemaData {
                 schedule(12, "Regular 2D", 60000, "13:30", "16:30", "19:30")
         ));
 
-        // 25. PONDOK GEDE XXI
+
         cinemas.add(createCinema(
                 25, "PONDOK GEDE XXI",
                 List.of("cinema_xxi_logo"),
@@ -395,7 +389,7 @@ class CinemaData {
                 schedule(15, "Regular 2D", 50000, "13:30", "16:00", "18:30")
         ));
 
-        // 26. SUMMARECON MALL BEKASI XXI
+
         cinemas.add(createCinema(
                 26, "SUMMARECON MALL BEKASI XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo", "imax_logo"),
@@ -408,7 +402,7 @@ class CinemaData {
                 schedule(28, "Regular 3D", 70000, "12:15", "15:15", "18:15")
         ));
 
-        // 27. LIPPO MALL PURI XXI
+
         cinemas.add(createCinema(
                 27, "LIPPO MALL PURI XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -420,7 +414,7 @@ class CinemaData {
                 schedule(26, "Regular 3D", 65000, "14:30", "17:30", "20:30")
         ));
 
-        // 28. MALL TAMAN ANGGREK XXI
+
         cinemas.add(createCinema(
                 28, "MALL TAMAN ANGGREK XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -432,7 +426,7 @@ class CinemaData {
                 schedule(19, "Regular 3D", 70000, "14:30", "17:30", "20:30")
         ));
 
-        // 29. SENAYAN CITY XXI
+
         cinemas.add(createCinema(
                 29, "SENAYAN CITY XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),
@@ -446,7 +440,7 @@ class CinemaData {
                 schedule(30, "Regular 3D", 75000, "13:15", "16:15", "19:15")
         ));
 
-        // 30. TRANS STUDIO MALL CIBUBUR XXI
+
         cinemas.add(createCinema(
                 30, "TRANS STUDIO MALL CIBUBUR XXI",
                 List.of("cinema_xxi_logo", "the_premiere_logo"),

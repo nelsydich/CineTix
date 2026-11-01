@@ -57,7 +57,9 @@ public class MoviesScheduleFragment extends Fragment {
         });
         rvPlace.setAdapter(placeAdapter);
 
-        int movieId = requireActivity().getIntent().getIntExtra("movie_id", -1);
+        Bundle bundle = getArguments();
+
+        int movieId = bundle.getInt("movie_id");
 
         Movie movie = getMovieById(movieId);
         List<String> cinemaTypeData = movie.getCinemaType();

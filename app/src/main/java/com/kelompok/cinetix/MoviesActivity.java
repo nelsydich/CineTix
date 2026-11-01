@@ -106,8 +106,17 @@ public class MoviesActivity extends AppCompatActivity {
             holder.format.setText(movie.getFormat());
 
             holder.itemView.setOnClickListener(v -> {
+                Bundle bundle = new Bundle();
+
+                bundle.putInt("movie_id", movie.getId());
+                bundle.putString("movie_producer", movie.getProducer());
+                bundle.putString("movie_director", movie.getDirector());
+                bundle.putString("movie_writers", movie.getWriters());
+                bundle.putString("movie_production", movie.getProduction());
+                bundle.putString("movie_synopsis", movie.getSynopsis());
+
                 Intent intent = new Intent(holder.itemView.getContext(), MoviesDetailActivity.class);
-                intent.putExtra("movie_id", movie.getId());
+                intent.putExtras(bundle);
                 holder.itemView.getContext().startActivity(intent);
             });
         }

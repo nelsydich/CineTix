@@ -33,7 +33,40 @@ public class MoviesDetailActivity extends AppCompatActivity {
         ImageView background = findViewById(R.id.img_gradient_background);
         ImageView poster = findViewById(R.id.iv_movies_detail_poster);
 
-        int movieId = getIntent().getIntExtra("movie_id", -1);
+        Bundle bundle = getIntent().getExtras();
+
+        if (bundle == null) {
+            finish();
+            return;
+        }
+
+        MoviesScheduleFragment moviesScheduleFragment = new MoviesScheduleFragment();
+        MoviesDetailsFragment moviesDetailsFragment = new MoviesDetailsFragment();
+        moviesScheduleFragment.setArguments(bundle);
+        moviesDetailsFragment.setArguments(bundle);
+
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_movies_detail, moviesScheduleFragment).commit();
+
+        TextView btnSchedule = findViewById(R.id.btn_movies_detail_schedule);
+        TextView btnDetails = findViewById(R.id.btn_movies_detail_details);
+
+        setActiveTab(btnSchedule, btnDetails);
+
+        btnSchedule.setOnClickListener(v -> {
+            setActiveTab(btnSchedule, btnDetails);
+
+            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_movies_detail, moviesScheduleFragment).commit();
+        });
+
+        btnDetails.setOnClickListener(v -> {
+            setActiveTab(btnDetails, btnSchedule);
+
+            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_movies_detail, moviesDetailsFragment).commit();
+        });
+
+
+        int movieId = bundle.getInt("movie_id", -1);
+
         Movie selectedMovie = getMovieById(movieId);
 
         if (selectedMovie != null) {
@@ -75,5 +108,18 @@ public class MoviesDetailActivity extends AppCompatActivity {
         int remainingMinutes = minutes % 60;
 
         return hours + "h " + remainingMinutes + "m";
+    }
+
+    private void setActiveTab(TextView active, TextView inactive) {
+
+        active.setTypeface(null, android.graphics.Typeface.BOLD);
+        active.setTextColor(android.graphics.Color.WHITE);
+        active.setTextSize(16);
+        active.setBackgroundResource(R.drawable.bg_tab_movies_detail);
+
+        inactive.setTypeface(null, android.graphics.Typeface.NORMAL);
+        inactive.setTextColor(android.graphics.Color.GRAY);
+        active.setTextSize(14);
+        inactive.setBackgroundResource(0);
     }
 }
