@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chip kategori menu (Combo, Popcorn, ...) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="40dp"
+    android:paddingEnd="8dp">
+
+    <TextView
+        android:id="@+id/tvCategory"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:background="@drawable/mf_bg_chip_inactive"
+        android:gravity="center"
+        android:paddingHorizontal="20dp"
+        android:text="Combo"
+        android:textColor="#CFCFCF"
+        android:textSize="15sp" />
+</FrameLayout>

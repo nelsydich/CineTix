@@ -1,110 +1,144 @@
 package com.kelompok.cinetix;
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.Gravity;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Halaman 1 m.food: daftar XXI Café di kota yang dipilih.
+ * Materi: Intent + Bundle (membuka MfoodCafeActivity), Threading (Handler untuk loading),
+ * dan bottom sheet untuk memilih kota.
+ */
 public class MfoodActivity extends AppCompatActivity {
+
+    // Key Bundle yang dipakai bersama dengan MfoodCafeActivity
+    public static final String EXTRA_CINEMA_ID = "cinema_id";
+    public static final String EXTRA_CINEMA_NAME = "cinema_name";
+
+    private static final long LOADING_DELAY_MS = 800;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    private String selectedCity = MfoodCinemaData.CITIES[0];
+
+    private TextView tvCity;
+    private TextView tvEmpty;
+    private TextView tvCartFab;
+    private View layoutSkeleton;
+    private View btnCartFab;
+    private RecyclerView rvCinema;
+    private MfoodCinemaAdapter cinemaAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_mfood);
+        // Ikon status bar berwarna putih karena latar halaman gelap
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        RecyclerView rvPlaceFood = findViewById(R.id.rv_place_food);
-        rvPlaceFood.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        List<String> placeCityData = Arrays.asList("JAKARTA", "BOGOR", "DEPOK", "TANGERANG", "BEKASI");
+        tvCity = findViewById(R.id.tvCity);
+        tvEmpty = findViewById(R.id.tvEmpty);
+        tvCartFab = findViewById(R.id.tvCartFab);
+        layoutSkeleton = findViewById(R.id.layoutSkeleton);
+        btnCartFab = findViewById(R.id.btnCartFab);
+        rvCinema = findViewById(R.id.rvCinema);
 
-        rvPlaceFood.setAdapter(new CinemaActivity.CinemaPlaceCityAdapter(placeCityData, (category, position) -> {
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnSearch).setOnClickListener(v ->
+                Toast.makeText(this, "Cari XXI Café", Toast.LENGTH_SHORT).show());
+        findViewById(R.id.btnLocation).setOnClickListener(v ->
+                MfoodSheets.showOptions(this, "Select city", MfoodCinemaData.CITIES, selectedCity, city -> {
+                    selectedCity = city;
+                    tvCity.setText(city);
+                    loadCinemas();
+                }));
 
-        }));
+        cinemaAdapter = new MfoodCinemaAdapter(this::openCafe);
+        rvCinema.setLayoutManager(new LinearLayoutManager(this));
+        rvCinema.setAdapter(cinemaAdapter);
 
-        LinearLayout cinemaContainer =
-                findViewById(R.id.cinema_container);
+        // Tombol keranjang: kembali ke Café tempat pesanan dibuat
+        btnCartFab.setOnClickListener(v -> {
+            MfoodCinema cinema = MfoodCinemaData.findById(MfoodCart.get().getCinemaId());
+            if (cinema != null) {
+                openCafe(cinema);
+            }
+        });
 
-        int horizontalPadding = dpToPx(15);
-        int verticalPadding = dpToPx(20);
-        int bottomSpacing = dpToPx(12);
+        loadCinemas();
+    }
 
-        for (Cinema cinema : CinemaData.getCinemas()) {
-            LinearLayout linearLayout = new LinearLayout(this);
+    /**
+     * THREADING: tampilkan skeleton dulu, lalu Handler menjalankan pengisian daftar
+     * setelah jeda singkat (seolah-olah data sedang dimuat dari server).
+     */
+    private void loadCinemas() {
+        handler.removeCallbacksAndMessages(null);
+        layoutSkeleton.setVisibility(View.VISIBLE);
+        rvCinema.setVisibility(View.GONE);
+        tvEmpty.setVisibility(View.GONE);
 
-            linearLayout.setOrientation(LinearLayout.HORIZONTAL);
-            linearLayout.setGravity(Gravity.CENTER_VERTICAL);
-            linearLayout.setPadding(
-                    horizontalPadding,
-                    verticalPadding,
-                    horizontalPadding,
-                    verticalPadding
-            );
-            linearLayout.setBackgroundResource(R.drawable.bg_mfood_place);
+        handler.postDelayed(() -> {
+            List<MfoodCinema> cinemas = MfoodCinemaData.getByCity(selectedCity);
+            cinemaAdapter.submit(cinemas);
+            layoutSkeleton.setVisibility(View.GONE);
+            rvCinema.setVisibility(cinemas.isEmpty() ? View.GONE : View.VISIBLE);
+            tvEmpty.setVisibility(cinemas.isEmpty() ? View.VISIBLE : View.GONE);
+        }, LOADING_DELAY_MS);
+    }
 
+    /** INTENT + BUNDLE: kirim id dan nama bioskop ke halaman Café. */
+    private void openCafe(MfoodCinema cinema) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(EXTRA_CINEMA_ID, cinema.getId());
+        bundle.putString(EXTRA_CINEMA_NAME, cinema.getName());
 
-            TextView text = new TextView(this);
-            ImageView arrow = new ImageView(this);
+        Intent intent = new Intent(this, MfoodCafeActivity.class);
+        intent.putExtras(bundle);
+        startActivity(intent);
+    }
 
-            text.setText(cinema.getName());
-            text.setTextColor(Color.WHITE);
-            text.setTextSize(16);
-
-            arrow.setImageResource(R.drawable.arrow_down_icon);
-            arrow.setRotation(270);
-            arrow.setImageTintList(ColorStateList.valueOf(Color.WHITE));
-
-            LinearLayout.LayoutParams textParams =
-                    new LinearLayout.LayoutParams(
-                            0,
-                            ViewGroup.LayoutParams.WRAP_CONTENT,
-                            1
-                    );
-
-            LinearLayout.LayoutParams imageParams =
-                    new LinearLayout.LayoutParams(
-                            dpToPx(20),
-                            dpToPx(20)
-                    );
-
-            linearLayout.addView(text, textParams);
-            linearLayout.addView(arrow, imageParams);
-
-            LinearLayout.LayoutParams itemParams =
-                    new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    );
-
-            itemParams.bottomMargin = bottomSpacing;
-
-            cinemaContainer.addView(linearLayout, itemParams);
+    private void updateCartFab() {
+        MfoodCart cart = MfoodCart.get();
+        if (cart.isEmpty()) {
+            btnCartFab.setVisibility(View.GONE);
+        } else {
+            btnCartFab.setVisibility(View.VISIBLE);
+            tvCartFab.setText(cart.getTotalItems() + " items");
         }
-
-    }
-    private int dpToPx(int dp) {
-        return (int) (dp * getResources()
-                .getDisplayMetrics().density + 0.5f);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateCartFab();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        handler.removeCallbacksAndMessages(null);
+    }
 }
