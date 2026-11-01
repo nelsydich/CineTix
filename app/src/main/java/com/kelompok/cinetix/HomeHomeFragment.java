@@ -19,6 +19,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
@@ -84,26 +85,6 @@ public class HomeHomeFragment extends Fragment {
         setupStudios(view);
         setupClickListeners(view);
 
-        view.findViewById(R.id.btnMovies).setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), MoviesActivity.class);
-            startActivity(intent);
-        });
-
-        view.findViewById(R.id.btnCinema).setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), CinemaActivity.class);
-            startActivity(intent);
-        });
-
-        view.findViewById(R.id.btnFood).setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), MfoodActivity.class);
-            startActivity(intent);
-        });
-
-        ImageView btnSearch = view.findViewById(R.id.btn_search);
-        btnSearch.setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), SearchActivity.class);
-            startActivity(intent);
-        });
     }
 
     private void setupBanner(View root) {
@@ -227,27 +208,48 @@ public class HomeHomeFragment extends Fragment {
 
     private void setupClickListeners(View root) {
         root.findViewById(R.id.btnCinema)
-                .setOnClickListener(v -> showToast("Cinema"));
+                .setOnClickListener(v -> {
+                    Intent intent = new Intent(requireActivity(), CinemaActivity.class);
+                    startActivity(intent);
+                });
 
         root.findViewById(R.id.btnMovies)
-                .setOnClickListener(v -> showToast("Movies"));
+                .setOnClickListener(v -> {
+                    Intent intent = new Intent(requireActivity(), MoviesActivity.class);
+                    startActivity(intent);
+                });
 
         root.findViewById(R.id.btnFood)
-                .setOnClickListener(v -> showToast("m.food"));
+                .setOnClickListener(v -> {
+                    Intent intent = new Intent(requireActivity(), MfoodActivity.class);
+                    startActivity(intent);
+                });
 
         root.findViewById(R.id.btnPrivateBooking)
-                .setOnClickListener(v -> showToast("Private Booking"));
+                .setOnClickListener(v -> showToast("Private Booking Hasn't Finish"));
 
-        root.findViewById(R.id.textView23)
-                .setOnClickListener(v -> showToast("See all"));
+        root.findViewById(R.id.btnSeeAllNowPlaying)
+                .setOnClickListener(v -> {
+                    Intent intent = new Intent(requireActivity(), MoviesActivity.class);
+                    startActivity(intent);
+                });
 
         root.findViewById(R.id.btnSeeAllComingSoon)
                 .setOnClickListener(
-                        v -> showToast("Semua film segera tayang")
+                        v -> {
+                            Intent intent = new Intent(requireActivity(), MoviesActivity.class);
+                            startActivity(intent);
+                        }
                 );
 
         root.findViewById(R.id.btnSeeAllPromo)
                 .setOnClickListener(v -> showToast("Semua promo"));
+
+        root.findViewById(R.id.btn_search)
+                .setOnClickListener(v -> {
+                    Intent intent = new Intent(requireActivity(), SearchActivity.class);
+                    startActivity(intent);
+                });
     }
 
     private List<Promo> getDummyPromos() {

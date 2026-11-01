@@ -20,8 +20,9 @@
 
         <ImageView
             android:id="@+id/back_button_login"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="45dp"
+            android:layout_height="match_parent"
+            android:paddingRight="25dp"
             app:srcCompat="@drawable/back_icon"
             app:tint="@color/white" />
 
@@ -29,7 +30,6 @@
             android:id="@+id/textView2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="25dp"
             android:layout_weight="1"
             android:text="Login"
             android:textColor="#FFFFFF"
@@ -104,7 +104,6 @@
             android:id="@+id/btn_login_login"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_marginBottom="25dp"
             android:text="Login"
             android:textColor="#030303"
             android:textSize="14sp"
@@ -129,6 +128,7 @@
                 android:id="@+id/tv_sign_up"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingVertical="25dp"
                 android:text="Make an account"
                 android:textColor="#47f5d8"
                 android:textSize="13dp"

@@ -31,9 +31,10 @@
 
             <ImageView
                 android:id="@+id/btn_back_cinema_detail"
-                android:layout_width="15dp"
-                android:layout_height="15dp"
+                android:layout_width="35dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:paddingRight="20dp"
                 app:srcCompat="@drawable/back_icon"
                 app:tint="@color/white" />
 
@@ -42,7 +43,6 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="vertical"

@@ -15,14 +15,15 @@
         android:layout_marginBottom="45dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="20dp">
+        android:paddingHorizontal="20dp">
 
         <ImageView
             android:id="@+id/back_button_signup"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="45dp"
+            android:layout_height="match_parent"
+            android:paddingTop="10dp"
+            android:paddingRight="25dp"
+            android:paddingBottom="20dp"
             app:srcCompat="@drawable/back_icon"
             app:tint="@color/white" />
 
@@ -30,8 +31,9 @@
             android:id="@+id/textView8"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="25dp"
             android:layout_weight="1"
+            android:paddingTop="10dp"
+            android:paddingBottom="20dp"
             android:text="Make your m.tix account"
             android:textColor="#FFFFFF"
             android:textSize="18dp"

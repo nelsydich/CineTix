@@ -68,6 +68,7 @@
             android:paddingVertical="7dp"
             app:layout_constraintBottom_toBottomOf="@+id/linearLayout2"
             app:layout_constraintEnd_toStartOf="@+id/btn_search"
+            app:layout_constraintHorizontal_bias="0.7"
             app:layout_constraintStart_toEndOf="@+id/linearLayout2"
             app:layout_constraintTop_toTopOf="@+id/linearLayout2">
 
@@ -93,9 +94,10 @@
 
         <ImageView
             android:id="@+id/btn_search"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="40dp"
+            android:layout_height="0dp"
             android:contentDescription="Ikon Pencarian"
+            android:paddingLeft="20dp"
             app:layout_constraintBottom_toBottomOf="@+id/btn_lokasi"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/btn_lokasi"
@@ -317,7 +319,7 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/textView23"
+                    android:id="@+id/btnSeeAllNowPlaying"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_outline_pill"

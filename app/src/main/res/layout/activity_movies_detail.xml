@@ -198,9 +198,10 @@
 
             <ImageView
                 android:id="@+id/btn_back_movies_detail"
-                android:layout_width="15dp"
-                android:layout_height="15dp"
+                android:layout_width="35dp"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:paddingRight="20dp"
                 app:srcCompat="@drawable/back_icon"
                 app:tint="@color/white" />
 

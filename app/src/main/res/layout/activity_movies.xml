@@ -31,9 +31,10 @@
 
             <ImageView
                 android:id="@+id/btn_back_movies"
-                android:layout_width="15dp"
-                android:layout_height="15dp"
+                android:layout_width="35dp"
+                android:layout_height="30dp"
                 android:layout_weight="1"
+                android:paddingRight="20dp"
                 app:srcCompat="@drawable/back_icon"
                 app:tint="@color/white" />
 
@@ -41,7 +42,6 @@
                 android:id="@+id/textView15"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="19dp"
                 android:text="Movies"
                 android:textColor="#FFFFFF"
                 android:textSize="18dp"

@@ -104,6 +104,11 @@ public class SignupActivity extends AppCompatActivity {
             Intent intent = new Intent(this, HomeActivity.class);
             startActivity(intent);
         });
+
+        ImageView backButton = findViewById(R.id.back_button_signup);
+        backButton.setOnClickListener(v -> {
+            finish();
+        });
     }
 
     private void showDatePicker() {
