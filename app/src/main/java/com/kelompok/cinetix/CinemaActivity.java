@@ -51,6 +51,11 @@ public class CinemaActivity extends AppCompatActivity {
 
         rvPlaceCity.setLayoutManager(horizontalLayoutManager);
         rvPlaceCity.setAdapter(placeCityAdapter);
+
+        ImageView btnBack = findViewById(R.id.btn_back_cinema);
+        btnBack.setOnClickListener(v -> {
+            finish();
+        });
     }
 
 

@@ -197,7 +197,7 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
-                android:id="@+id/imageView11"
+                android:id="@+id/btn_back_movies_detail"
                 android:layout_width="15dp"
                 android:layout_height="15dp"
                 android:layout_weight="1"

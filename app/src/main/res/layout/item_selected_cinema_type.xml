@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginRight="10dp"
+    android:background="@drawable/bg_movies_category_selector"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingHorizontal="15dp"
+    android:paddingVertical="2.5dp">
+
+    <ImageView
+        android:id="@+id/iv_cinema_type"
+        android:layout_width="54dp"
+        android:layout_height="30dp"
+        android:layout_gravity="center_horizontal|center_vertical"
+        android:contentDescription="Logo tipe bioskop"
+        android:scaleType="fitCenter"
+        app:tint="@color/cinema_type_tint_selector"/>
+
+</FrameLayout>

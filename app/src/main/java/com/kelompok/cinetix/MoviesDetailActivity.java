@@ -51,6 +51,11 @@ public class MoviesDetailActivity extends AppCompatActivity {
             ageRating.setText("null");
             format.setText("null");
         }
+
+        ImageView btnBack = findViewById(R.id.btn_back_movies_detail);
+        btnBack.setOnClickListener(v -> {
+            finish();
+        });
     }
 
     public Movie getMovieById(int id) {

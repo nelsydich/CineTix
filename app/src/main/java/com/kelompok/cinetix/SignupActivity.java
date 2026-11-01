@@ -32,9 +32,9 @@ public class SignupActivity extends AppCompatActivity {
             return insets;
         });
 
-        EditText birthDate = findViewById(R.id.et_signup_birth_date);
+        EditText txtBirthDate = findViewById(R.id.et_signup_birth_date);
 
-        birthDate.setOnClickListener(v -> {
+        txtBirthDate.setOnClickListener(v -> {
             showDatePicker();
         });
 
@@ -52,6 +52,7 @@ public class SignupActivity extends AppCompatActivity {
             String fullname = txtFullname.getText().toString();
             String email = txtEmail.getText().toString();
             String phoneNumber = txtPhone.getText().toString();
+            String birthDate = txtBirthDate.getText().toString();
 
             int selectedGenderId = rgGender.getCheckedRadioButtonId();
             String gender = "";
@@ -92,6 +93,11 @@ public class SignupActivity extends AppCompatActivity {
 
             if (selectedGenderId == -1 || gender.isEmpty()) {
                 Toast.makeText(this, "Mohon pilih gender anda", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (birthDate.isEmpty()) {
+                Toast.makeText(this, "Mohon isi tanggal lahir anda", Toast.LENGTH_SHORT).show();
                 return;
             }
 

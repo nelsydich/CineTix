@@ -58,6 +58,11 @@ public class MoviesActivity extends AppCompatActivity {
 
         rvCategories.setLayoutManager(layoutManager);
         rvCategories.setAdapter(adapter);
+
+        ImageView btnBack = findViewById(R.id.btn_back_movies);
+        btnBack.setOnClickListener(v -> {
+            finish();
+        });
     }
 
     static class MoviesMoviesAdapter extends RecyclerView.Adapter<MoviesMoviesAdapter.MovieViewHolder> {

@@ -63,7 +63,7 @@ public class MoviesScheduleFragment extends Fragment {
         List<String> cinemaTypeData = movie.getCinemaType();
 
         RecyclerView cinemaType = view.findViewById(R.id.rv_movies_detail_cinema_type);
-        CinemaActivity.CinemaTypeImageAdapter typeAdapter = new CinemaActivity.CinemaTypeImageAdapter(cinemaTypeData);
+        CinemaDetailActivity.SelectedCinemaTypeImageAdapter typeAdapter = new CinemaDetailActivity.SelectedCinemaTypeImageAdapter(cinemaTypeData, (category, position) -> {});
         cinemaType.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false) {
             @Override
             public boolean canScrollHorizontally() {

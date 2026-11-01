@@ -3,11 +3,13 @@ package com.kelompok.cinetix;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.transition.AutoTransition;
 import android.transition.TransitionManager;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -57,8 +60,10 @@ public class CinemaDetailActivity extends AppCompatActivity {
                 return false;
             }
         });
-        CinemaActivity.CinemaTypeImageAdapter typeAdapter = new CinemaActivity.CinemaTypeImageAdapter(cinemaTypeData);
-        rvType.setAdapter(typeAdapter);
+        SelectedCinemaTypeImageAdapter adapter = new SelectedCinemaTypeImageAdapter(cinemaTypeData, (category, position) -> {
+        });
+//        CinemaActivity.CinemaTypeImageAdapter typeAdapter = new CinemaActivity.CinemaTypeImageAdapter(cinemaTypeData);
+        rvType.setAdapter(adapter);
 
         final View[] expandedItem = {null};
 
@@ -155,6 +160,11 @@ public class CinemaDetailActivity extends AppCompatActivity {
 
         }
 
+        ImageView btnBack = findViewById(R.id.btn_back_cinema_detail);
+        btnBack.setOnClickListener(v -> {
+            finish();
+        });
+
     }
 
     public Cinema getCinemaById(int id) {
@@ -174,5 +184,91 @@ public class CinemaDetailActivity extends AppCompatActivity {
         int remainingMinutes = minutes % 60;
 
         return hours + "h " + remainingMinutes + "m";
+    }
+
+    static class SelectedCinemaTypeImageAdapter
+            extends RecyclerView.Adapter<SelectedCinemaTypeImageAdapter.SelectedCinemaTypeImageViewHolder> {
+        private final List<String> imageNames;
+        private int selectedPosition = 0;
+        private final OnCategoryClickListener listener;
+
+        public interface OnCategoryClickListener {
+            void onCategoryClick(String category, int position);
+        }
+
+        SelectedCinemaTypeImageAdapter(List<String> imageNames, OnCategoryClickListener listener) {
+            this.imageNames = new ArrayList<>(imageNames);
+            this.listener = listener;
+        }
+
+        static class SelectedCinemaTypeImageViewHolder extends RecyclerView.ViewHolder {
+            ImageView image;
+
+            SelectedCinemaTypeImageViewHolder(View itemView) {
+                super(itemView);
+                image = itemView.findViewById(R.id.iv_cinema_type);
+            }
+        }
+
+        @NonNull
+        @Override
+        public SelectedCinemaTypeImageViewHolder onCreateViewHolder(
+                @NonNull ViewGroup parent, int viewType) {
+
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_selected_cinema_type, parent, false);
+
+            return new SelectedCinemaTypeImageViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull SelectedCinemaTypeImageViewHolder holder, int position) {
+
+            String imageName = imageNames.get(position);
+
+            int imageResId = holder.itemView.getResources()
+                    .getIdentifier(
+                            imageName,
+                            "drawable",
+                            holder.itemView.getContext().getPackageName()
+                    );
+
+            if (imageResId != 0) {
+                holder.image.setImageResource(imageResId);
+            } else {
+                holder.image.setImageDrawable(null);
+            }
+
+            holder.itemView.setSelected(
+                    position == selectedPosition
+            );
+
+            holder.itemView.setOnClickListener(v -> {
+                int previousPosition = selectedPosition;
+                selectedPosition = holder.getBindingAdapterPosition();
+
+                if (selectedPosition == RecyclerView.NO_POSITION) {
+                    selectedPosition = previousPosition;
+                    return;
+                }
+
+                notifyItemChanged(previousPosition);
+                notifyItemChanged(selectedPosition);
+
+                if (listener != null) {
+                    listener.onCategoryClick(
+                            imageNames.get(selectedPosition),
+                            selectedPosition
+                    );
+                }
+
+            });
+
+        }
+
+        @Override
+        public int getItemCount() {
+            return imageNames.size();
+        }
     }
 }
