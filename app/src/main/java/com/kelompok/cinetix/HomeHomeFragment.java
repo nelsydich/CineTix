@@ -111,9 +111,17 @@ public class HomeHomeFragment extends Fragment {
         bannerIndicator = root.findViewById(R.id.bannerIndicator);
 
         List<Integer> bannerList = new ArrayList<>();
-        bannerList.add(R.drawable.poster_1);
-        bannerList.add(R.drawable.poster_2);
-        bannerList.add(R.drawable.poster_3);
+        bannerList.add(R.drawable.agaklaen);
+        bannerList.add(R.drawable.dunepart2);
+        bannerList.add(R.drawable.kungfu4);
+        bannerList.add(R.drawable.insideout2);
+        bannerList.add(R.drawable.deadpoolwolfrine);
+        bannerList.add(R.drawable.gladiator2);
+        bannerList.add(R.drawable.avengers_doomsday);
+        bannerList.add(R.drawable.mufasa);
+        bannerList.add(R.drawable.burungmarah3);
+        bannerList.add(R.drawable.jumanji3);
+
 
         bannerAdapter = new BannerAdapter(bannerList);
         bannerPager.setAdapter(bannerAdapter);
@@ -250,7 +258,7 @@ public class HomeHomeFragment extends Fragment {
         promos.add(new Promo(
                 "Diskon 50% m.food Combo", R.drawable.poster_2));
         promos.add(new Promo(
-                "Cashback 30% dengan m.tix Pay", R.drawable.poster_3));
+                "Cashback 30% dengan m.tix Pay", R.drawable.m_tix_logo));
 
         return promos;
     }
@@ -273,7 +281,7 @@ public class HomeHomeFragment extends Fragment {
         studios.add(new Studio(
                 "Dolby Atmos Studio",
                 "Feel every sound moving around you with Dolby Atmos technology.",
-                R.drawable.poster_3
+                R.drawable.xxi
         ));
 
         return studios;

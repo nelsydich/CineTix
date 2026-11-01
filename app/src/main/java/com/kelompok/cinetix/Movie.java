@@ -204,6 +204,34 @@ class MovieData {
                 true,
                 List.of("cinema_xxi_logo")
         ));
+        movies.add(new Movie(
+                9,
+                "Angry Birds 3",
+                "2D" ,
+                "Coming soon",
+                "Family, Adventure, Animation",
+                96,
+                "13+",
+                "Dinamika keluarga dan perjalanan Red menjadi seorang ayah. Setelah menikah dengan Silver, mereka membesarkan tiga anak yang sedang tumbuh remaja dan memiliki kepribadian pemberontak. Di tengah kekacauan mengurus anak dan tugasnya sebagai pelindung pulau, sebuah ancaman misterius baru datang mengintai Bird Island dan Piggy Island",
+                R.drawable.burungmarah3,
+                "23 Des 2026",
+                true,
+                List.of("cinema_xxi_logo")
+        ));
+        movies.add(new Movie(
+                10,
+                "Jumanji: Open World",
+                "2D" ,
+                "Coming soon",
+                "Family, Adventure, Action",
+                96,
+                "13+",
+                "Kali ini game Jumanji rusak dan keluar dari konsolnya. Hal ini menyebabkan dunia game dan karakternya (seperti avatar ikonik mereka) lepas kendali ke dunia nyata dan menciptakan kekacauan total.",
+                R.drawable.jumanji3,
+                "25 Des 2026",
+                true,
+                List.of("cinema_xxi_logo")
+        ));
         return movies;
     }
 }
