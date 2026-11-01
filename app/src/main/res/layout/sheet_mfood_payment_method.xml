@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom sheet "Select payment method" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/mf_bg_sheet"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/mf_bg_sheet_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/btnClosePayment"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Tutup"
+            android:padding="10dp"
+            android:src="@drawable/mf_ic_close" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Select payment method"
+            android:textColor="#F2F2F2"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- THREADING tahap 1: spinner -->
+        <ProgressBar
+            android:id="@+id/progressPayment"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="120dp"
+            android:indeterminateTint="#6ED3C7" />
+
+        <!-- THREADING tahap 2: kotak abu-abu (skeleton) -->
+        <LinearLayout
+            android:id="@+id/layoutPaymentSkeleton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <View android:layout_width="match_parent" android:layout_height="40dp" android:background="@drawable/mf_bg_skeleton_bar" />
+            <View android:layout_width="120dp" android:layout_height="16dp" android:layout_marginTop="28dp" android:background="@drawable/mf_bg_skeleton_bar" />
+            <View android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="16dp" android:background="@drawable/mf_bg_skeleton_bar" />
+            <View android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="16dp" android:background="@drawable/mf_bg_skeleton_bar" />
+            <View android:layout_width="140dp" android:layout_height="16dp" android:layout_marginTop="28dp" android:background="@drawable/mf_bg_skeleton_bar" />
+            <View android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="16dp" android:background="@drawable/mf_bg_skeleton_bar" />
+            <View android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="16dp" android:background="@drawable/mf_bg_skeleton_bar" />
+        </LinearLayout>
+
+        <!-- Daftar metode pembayaran (diisi dari kode Java) -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollPaymentList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/layoutPaymentList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="32dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/mf_bg_warning"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="12dp"
+                    android:text="Please choose a payment method to use voucher."
+                    android:textColor="#F2A93B"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layar loading berisi kutipan film (muncul di antara langkah pemesanan, seperti aplikasi asli) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E6000000"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="32dp">
+
+    <FrameLayout
+        android:layout_width="48dp"
+        android:layout_height="24dp">
+
+        <View
+            android:id="@+id/dotYellow"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:background="@drawable/mf_bg_dot_yellow" />
+
+        <View
+            android:id="@+id/dotTeal"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:background="@drawable/mf_bg_dot_teal" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvQuote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:text="“Some people are worth melting for... just maybe not right this second.”"
+        android:textColor="#F2F2F2"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvQuoteSource"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Frozen, 2013"
+        android:textColor="#A6A6A6"
+        android:textSize="11sp" />
+</LinearLayout>
