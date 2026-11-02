@@ -128,20 +128,13 @@
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="10dp" />
 
-            <LinearLayout
-                android:id="@+id/bannerIndicator"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:orientation="horizontal" />
-
             <!-- 4 Menu Utama -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="15dp"
-                android:layout_marginVertical="30dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginBottom="30dp"
                 android:gravity="center_horizontal"
                 android:orientation="horizontal">
 
@@ -452,13 +445,14 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:gravity="center_vertical"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:paddingHorizontal="20dp"
+                        android:paddingVertical="25dp">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:ellipsize="end"
                             android:maxLines="2"
                             android:text="Watch movies with tasty food &amp; beverages!"
@@ -489,7 +483,7 @@
                         android:layout_height="match_parent"
                         android:contentDescription="Banner m.food"
                         android:scaleType="centerCrop"
-                        app:srcCompat="@drawable/poster_1" />
+                        app:srcCompat="@drawable/popcorn_bg_removed" />
 
                 </LinearLayout>
 

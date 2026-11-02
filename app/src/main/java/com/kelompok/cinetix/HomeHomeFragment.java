@@ -29,7 +29,6 @@ public class HomeHomeFragment extends Fragment {
 
     private ViewPager2 viewPager;
     private ViewPager2 bannerPager;
-    private LinearLayout bannerIndicator;
     private BannerAdapter bannerAdapter;
 
     private final Handler bannerHandler =
@@ -89,20 +88,8 @@ public class HomeHomeFragment extends Fragment {
 
     private void setupBanner(View root) {
         bannerPager = root.findViewById(R.id.bannerPager);
-        bannerIndicator = root.findViewById(R.id.bannerIndicator);
 
-        List<Integer> bannerList = new ArrayList<>();
-        bannerList.add(R.drawable.agaklaen);
-        bannerList.add(R.drawable.dunepart2);
-        bannerList.add(R.drawable.kungfu4);
-        bannerList.add(R.drawable.insideout2);
-        bannerList.add(R.drawable.deadpoolwolfrine);
-        bannerList.add(R.drawable.gladiator2);
-        bannerList.add(R.drawable.avengers_doomsday);
-        bannerList.add(R.drawable.mufasa);
-        bannerList.add(R.drawable.burungmarah3);
-        bannerList.add(R.drawable.jumanji3);
-
+        List<Integer> bannerList = BannerData.getBanners();
 
         bannerAdapter = new BannerAdapter(bannerList);
         bannerPager.setAdapter(bannerAdapter);
@@ -113,7 +100,6 @@ public class HomeHomeFragment extends Fragment {
                 new ViewPager2.OnPageChangeCallback() {
                     @Override
                     public void onPageSelected(int position) {
-                        updateBannerIndicator(position);
                         resetAutoScroll();
                     }
                 }
@@ -175,8 +161,10 @@ public class HomeHomeFragment extends Fragment {
                 false
         ));
 
+       List<Promo> promosData = PromoData.getPromos();
+
         PromoAdapter adapter = new PromoAdapter(
-                getDummyPromos(),
+                promosData,
                 promo -> showToast(promo.getTitle())
         );
 
@@ -198,8 +186,10 @@ public class HomeHomeFragment extends Fragment {
                 false
         ));
 
+        List<Studio> studiosData = StudioData.getStudios();
+
         StudioAdapter adapter = new StudioAdapter(
-                getDummyStudios(),
+                studiosData,
                 studio -> showToast(studio.getName())
         );
 
@@ -252,45 +242,7 @@ public class HomeHomeFragment extends Fragment {
                 });
     }
 
-    private List<Promo> getDummyPromos() {
-        List<Promo> promos = new ArrayList<>();
-
-        promos.add(new Promo(
-                "Promo Buy 1 Get 1 Free", R.drawable.poster_1));
-        promos.add(new Promo(
-                "Diskon 50% m.food Combo", R.drawable.poster_2));
-        promos.add(new Promo(
-                "Cashback 30% dengan m.tix Pay", R.drawable.m_tix_logo));
-
-        return promos;
-    }
-
-    private List<Studio> getDummyStudios() {
-        List<Studio> studios = new ArrayList<>();
-
-        studios.add(new Studio(
-                "The Premiere Studio",
-                "Enjoy premium facilities and services from reclining seats to exceptional dine-in menus.",
-                R.drawable.poster_1
-        ));
-
-        studios.add(new Studio(
-                "IMAX Studio",
-                "Enjoy fully immersive movie watching with crystal clear images and powerful sound.",
-                R.drawable.poster_2
-        ));
-
-        studios.add(new Studio(
-                "Dolby Atmos Studio",
-                "Feel every sound moving around you with Dolby Atmos technology.",
-                R.drawable.xxi
-        ));
-
-        return studios;
-    }
-
     private void setupBannerIndicators(int count) {
-        bannerIndicator.removeAllViews();
 
         for (int i = 0; i < count; i++) {
             ImageView dot = new ImageView(requireContext());
@@ -307,19 +259,6 @@ public class HomeHomeFragment extends Fragment {
                             : R.drawable.indicator_dot_inactive
             );
 
-            bannerIndicator.addView(dot);
-        }
-    }
-
-    private void updateBannerIndicator(int position) {
-        for (int i = 0; i < bannerIndicator.getChildCount(); i++) {
-            ImageView dot = (ImageView) bannerIndicator.getChildAt(i);
-
-            dot.setImageResource(
-                    i == position
-                            ? R.drawable.indicator_dot_active
-                            : R.drawable.indicator_dot_inactive
-            );
         }
     }
 
@@ -379,7 +318,6 @@ public class HomeHomeFragment extends Fragment {
             viewPager = null;
         }
 
-        bannerIndicator = null;
         bannerAdapter = null;
 
         super.onDestroyView();
