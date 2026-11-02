@@ -44,6 +44,7 @@ public class MoviesDetailsFragment extends Fragment {
         String production = bundle.getString("movie_production");
         String synopsis = bundle.getString("movie_synopsis");
 
+
         TextView tvSynopsis = view.findViewById(R.id.tv_movies_details_synopsis);
         TextView tvProducer = view.findViewById(R.id.tv_movies_details_producer);
         TextView tvDirector = view.findViewById(R.id.tv_movies_details_director);
